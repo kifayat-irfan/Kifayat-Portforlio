@@ -370,6 +370,7 @@
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#agents">AI Agents</a>
           <a href="#automation">Automation</a>
           <a href="#skills">Skills</a>
           <a href="#journey">Journey</a>
@@ -556,6 +557,127 @@
       </div>
     </section>
 
+
+    <!-- ================= AI AGENTS ================= -->
+    <section id="agents">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <div class="kicker">AI Agents · Multi-Agent Systems</div>
+          <h2>Agent squads that check their own work</h2>
+          <p>LangGraph multi-agent systems recorded live while they run — agents that hand work to each other, guardrail-check each other, and flag what they cannot verify. Demo data is fictional and labelled.</p>
+        </div>
+        <div class="proj-grid">
+          <article class="proj rv">
+            <figure><video controls preload="none" poster="assets/agents/support-squad-poster.jpg" src="assets/agents/support-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> LIVE RECORDING · MULTI-AGENT</span>
+              <h3>Support Squad — 6 agents run a helpdesk</h3>
+              <p>Six LangGraph agents triage, draft, guardrail-check and log support requests for TaskNest, a fictional demo company. A guardrail escalation and a knowledge-base miss both trigger clarification instead of a guessed answer. Recorded live while the system ran.</p>
+              <div class="metrics"><span>17 agent messages</span><span>3 LLM calls</span><span>Guardrail escalation</span><span>Fictional demo data</span></div>
+              <div class="stack"><span>LangGraph</span><span>Python</span><span>Multi-Agent</span><span>Guardrails</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><video controls preload="none" poster="assets/agents/code-review-squad-poster.jpg" src="assets/agents/code-review-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> LIVE RECORDING · MULTI-AGENT</span>
+              <h3>Code Review Squad — 7 agents review &amp; verify</h3>
+              <p>Seven agents hunt bugs, scan for security issues, write tests and verify the fix: the squad FAILs the original code, then passes 7/7 tests after the patch. Recorded live, end to end.</p>
+              <div class="metrics"><span>4 bugs found</span><span>4 security findings</span><span>FAIL → fix → 7/7 PASS</span></div>
+              <div class="stack"><span>LangGraph</span><span>Python</span><span>Code Review</span><span>Testing</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><video controls preload="none" poster="assets/agents/meeting-squad-poster.jpg" src="assets/agents/meeting-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> LIVE RECORDING · MULTI-AGENT</span>
+              <h3>Meeting-to-Action Squad — 6 agents, zero dropped tasks</h3>
+              <p>Six agents turn a meeting transcript into owners, deadlines and follow-up drafts — and flag what they cannot verify. All 3 planted traps in the transcript were caught. Recorded live.</p>
+              <div class="metrics"><span>10 action items</span><span>5 verified · 5 flagged</span><span>3/3 traps caught</span></div>
+              <div class="stack"><span>LangGraph</span><span>Python</span><span>Automation</span><span>Verification</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><video controls preload="none" poster="assets/agents/content-squad-poster.jpg" src="assets/agents/content-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> DEMO VIDEO · MULTI-AGENT</span>
+              <h3>Content Squad — agents plan, write &amp; critique</h3>
+              <p>A LangGraph content team that researches, drafts and critiques its own output before anything ships — the same pattern behind my daily AI-news posts.</p>
+              <div class="metrics"><span>Research → draft → critique</span><span>Human approves before posting</span></div>
+              <div class="stack"><span>LangGraph</span><span>Python</span><span>Content Ops</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><img src="assets/agents/research-squad-poster.jpg" alt="Research Squad — cited briefs, checked claims" loading="lazy" /></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> MULTI-AGENT · CITED BRIEFS</span>
+              <h3>Research Squad — cited briefs, checked claims</h3>
+              <p>Scout, Analyst and Writer agents produce a 1-page brief where every claim carries an inline citation; the Analyst reviews the draft and forces one refinement round if anything is uncited. Video coming soon — transcript and output in the repo.</p>
+              <div class="metrics"><span>13 sources</span><span>8 facts · 7 corroborated</span><span>Every claim cited</span></div>
+              <div class="stack"><span>LangGraph</span><span>Python</span><span>Web Research</span><span>RAG</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><img src="assets/agents/leadgen-squad-poster.jpg" alt="Lead-Gen Squad — find, enrich, draft" loading="lazy" /></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> MULTI-AGENT · DRAFTS ONLY</span>
+              <h3>Lead-Gen Squad — find, enrich, draft</h3>
+              <p>Finder, Enricher and Outreach Drafter agents locate real businesses in a niche, pull contact details and pain points from their websites, and draft personalised outreach. Drafts only — nothing is ever sent automatically.</p>
+              <div class="metrics"><span>3 agents</span><span>Grounded in real websites</span><span>Human sends, always</span></div>
+              <div class="stack"><span>LangGraph</span><span>Python</span><span>Lead Generation</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><img src="assets/agents/nextjs-support-desk.jpg" alt="AI Support Desk — Next.js + TypeScript" loading="lazy" /></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> NEW · FULL-STACK AI APP</span>
+              <h3>AI Support Desk — Next.js + TypeScript</h3>
+              <p>A full-stack support desk I built end to end: Next.js App Router and React frontend in TypeScript, typed API routes, SQLite database (PostgreSQL compose profile included), Dockerfiles, and an AI draft-reply endpoint with a clearly labelled local fallback. Demo with fictional tickets.</p>
+              <div class="metrics"><span>TypeScript-clean build</span><span>6 API routes</span><span>Docker + Compose</span></div>
+              <div class="stack"><span>Next.js</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Docker</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="sec-head rv" style="margin-top:3rem">
+          <div class="kicker">New Builds</div>
+          <h2>Closing the gaps, in public</h2>
+          <p>Projects built specifically where job posts kept asking for more: native tool calling, CRM pipeline automation, and production-pattern voice AI.</p>
+        </div>
+        <div class="proj-grid">
+          <article class="proj rv">
+            <figure><img src="assets/agents/support-squad-poster.jpg" alt="Tool-Calling Ops Agent" loading="lazy" /></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> NEW · TOOL CALLING</span>
+              <h3>Tool-Calling Ops Agent</h3>
+              <p>An agent using native LLM function calling over real tools — CRM lookup, calendar check, invoice status, follow-ups and task creation — with an allowlist, argument validation, a human-approval gate on every write, and a full JSONL trace. 21 tests passing; fictional data, nothing actually sent.</p>
+              <div class="metrics"><span>Native function calling</span><span>21 tests passing</span><span>Approval gate on writes</span></div>
+              <div class="stack"><span>Python</span><span>Function Calling</span><span>SQLite</span><span>Guardrails</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><img src="assets/agents/leadgen-squad-poster.jpg" alt="CRM Pipeline Automation" loading="lazy" /></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> NEW · CRM AUTOMATION</span>
+              <h3>CRM Pipeline Automation</h3>
+              <p>GoHighLevel/Monday-style CRM patterns built on tools I run daily: pipeline stages, lead scoring and routing, round-robin assignment, 4-step follow-up sequences with stop-on-reply, and a live dashboard — plus an n8n workflow export of the same flow. Honestly labelled: not GoHighLevel itself.</p>
+              <div class="metrics"><span>11 tests passing</span><span>62.5% qualified-or-better (demo)</span><span>n8n export included</span></div>
+              <div class="stack"><span>Python</span><span>CRM Automation</span><span>n8n</span><span>HubSpot patterns</span></div>
+            </div>
+          </article>
+          <article class="proj rv">
+            <figure><img src="assets/agents/meeting-squad-poster.jpg" alt="Voice AI Receptionist v2" loading="lazy" /></figure>
+            <div class="proj-body">
+              <span class="live-badge"><i></i> NEW · VOICE AI DEMO</span>
+              <h3>Voice AI Receptionist v2</h3>
+              <p>A telephony-shaped voice agent for BrightSmile Dental, a fictional clinic: speech-to-text adapter, LLM dialogue with native tool calls, confirm-before-booking enforced in code, lead capture, human handoff, and real generated voice replies. 11 tests passing.</p>
+              <div class="metrics"><span>Confirm-before-booking</span><span>11 tests passing</span><span>Human handoff</span></div>
+              <div class="stack"><span>Python</span><span>Voice AI</span><span>Tool Calling</span><span>SQLite</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= AUTOMATION ================= -->
     <section id="automation">
       <div class="wrap">
@@ -629,7 +751,7 @@
       </div>
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track" id="mqTrack">
-          <span class="mq"><em>◆</em>Python</span><span class="mq"><em>◆</em>PyTorch</span><span class="mq"><em>◆</em>YOLO</span><span class="mq"><em>◆</em>Computer Vision</span><span class="mq"><em>◆</em>Grad-CAM</span><span class="mq"><em>◆</em>RAG Pipelines</span><span class="mq"><em>◆</em>LLM Integration</span><span class="mq"><em>◆</em>Agentic AI</span><span class="mq"><em>◆</em>FastAPI</span><span class="mq"><em>◆</em>Streamlit</span><span class="mq"><em>◆</em>scikit-learn</span><span class="mq"><em>◆</em>OpenCV</span><span class="mq"><em>◆</em>n8n Automation</span><span class="mq"><em>◆</em>Automation</span><span class="mq"><em>◆</em>Git &amp; GitHub</span>
+          <span class="mq"><em>◆</em>Python</span><span class="mq"><em>◆</em>PyTorch</span><span class="mq"><em>◆</em>YOLO</span><span class="mq"><em>◆</em>Computer Vision</span><span class="mq"><em>◆</em>Grad-CAM</span><span class="mq"><em>◆</em>RAG Pipelines</span><span class="mq"><em>◆</em>LLM Integration</span><span class="mq"><em>◆</em>Agentic AI</span><span class="mq"><em>◆</em>FastAPI</span><span class="mq"><em>◆</em>Streamlit</span><span class="mq"><em>◆</em>scikit-learn</span><span class="mq"><em>◆</em>OpenCV</span><span class="mq"><em>◆</em>n8n Automation</span><span class="mq"><em>◆</em>Automation</span><span class="mq"><em>◆</em>LangGraph</span><span class="mq"><em>◆</em>Multi-Agent Systems</span><span class="mq"><em>◆</em>Tool Calling</span><span class="mq"><em>◆</em>Next.js</span><span class="mq"><em>◆</em>TypeScript</span><span class="mq"><em>◆</em>Docker</span><span class="mq"><em>◆</em>Git &amp; GitHub</span>
         </div>
       </div>
       <div class="wrap">
@@ -649,6 +771,8 @@
             <div class="bar-row"><label>LLM / VLM Integration <span>87%</span></label><div class="bar amber" data-w="87"><i></i></div></div>
             <div class="bar-row"><label>Embeddings &amp; Vector Search <span>84%</span></label><div class="bar amber" data-w="84"><i></i></div></div>
             <div class="bar-row"><label>Prompt Engineering <span>88%</span></label><div class="bar amber" data-w="88"><i></i></div></div>
+            <div class="bar-row"><label>LangGraph Multi-Agent Systems <span>86%</span></label><div class="bar amber" data-w="86"><i></i></div></div>
+            <div class="bar-row"><label>LLM Tool / Function Calling <span>82%</span></label><div class="bar amber" data-w="82"><i></i></div></div>
           </div>
           <div class="skill-col rv rv-d2">
             <h3>Engineering &amp; Deployment</h3>
@@ -656,7 +780,9 @@
             <div class="bar-row"><label>Python <span>92%</span></label><div class="bar" data-w="92"><i></i></div></div>
             <div class="bar-row"><label>FastAPI &amp; Backends <span>85%</span></label><div class="bar" data-w="85"><i></i></div></div>
             <div class="bar-row"><label>Streamlit Apps <span>90%</span></label><div class="bar" data-w="90"><i></i></div></div>
-            <div class="bar-row"><label>Deployment (Render, Streamlit Cloud) <span>83%</span></label><div class="bar" data-w="83"><i></i></div></div>
+            <div class="bar-row"><label>Deployment (Render, Streamlit Cloud, Vercel) <span>83%</span></label><div class="bar" data-w="83"><i></i></div></div>
+            <div class="bar-row"><label>Next.js · React · TypeScript <span>75%</span></label><div class="bar" data-w="75"><i></i></div></div>
+            <div class="bar-row"><label>Docker &amp; CI/CD <span>80%</span></label><div class="bar" data-w="80"><i></i></div></div>
           </div>
         </div>
       </div>
