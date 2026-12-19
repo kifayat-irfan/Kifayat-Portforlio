@@ -367,6 +367,32 @@
         .rv { opacity: 1; transform: none; }
         .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
       }
+
+      /* ---------- category folders ---------- */
+      .folder-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+      @media (max-width:760px){ .folder-grid{grid-template-columns:1fr;} }
+      .folder-card { display:block; text-decoration:none; background:var(--surface); border:1px solid var(--line);
+        border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow);
+        transition:transform .25s ease, border-color .25s ease; }
+      .folder-card:hover { transform:translateY(-6px); border-color:var(--amber); }
+      .folder-card figure { margin:0; aspect-ratio:16/9; overflow:hidden; position:relative; background:#000; }
+      .folder-card figure img { width:100%; height:100%; object-fit:cover; }
+      .folder-tab { position:absolute; top:14px; left:14px; font-family:"IBM Plex Mono",monospace; font-size:.72rem;
+        font-weight:700; letter-spacing:.1em; background:var(--amber); color:#1c1503; padding:5px 12px; border-radius:999px; }
+      .folder-body { padding:22px; }
+      .folder-body h3 { font-size:1.45rem; font-weight:800; margin-bottom:8px; }
+      .folder-body p { color:var(--ink-soft); font-size:.94rem; margin:0 0 14px; }
+      .folder-meta { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+      .folder-count { font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; color:var(--teal);
+        background:var(--chip); padding:5px 11px; border-radius:999px; }
+      .folder-open { font-weight:700; color:var(--teal); }
+      .back-link { display:inline-flex; gap:8px; align-items:center; text-decoration:none; font-weight:700;
+        color:var(--teal); margin-bottom:26px; }
+      .page-hero { background:var(--hero-bg); color:var(--hero-ink); padding:64px 0 56px; }
+      .page-hero h1 { font-size:clamp(2rem,5.5vw,3.4rem); font-weight:900; letter-spacing:-.02em; margin:10px 0 14px; }
+      .page-hero p { color:var(--hero-soft); max-width:680px; margin:0; }
+      .page-hero .kicker { font-family:"IBM Plex Mono",monospace; font-size:.8rem; color:#f0b64a; letter-spacing:.08em; text-transform:uppercase; }
+      .page-hero .back-link { color:#f0b64a; }
     </style>
   </head>
   <body>
@@ -378,8 +404,8 @@
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
-          <a href="#agents">Multi-Agent AI</a>
-          <a href="#automation">Automation</a>
+          <a href="agents.html">Multi-Agent AI</a>
+          <a href="automation.html">Automation</a>
           <a href="#skills">Skills</a>
           <a href="#journey">Journey</a>
           <a href="#credentials">Credentials</a>
@@ -566,17 +592,32 @@
     </section>
 
 
-    <!-- ================= AI AGENTS ================= -->
+    <!-- ================= CATEGORY FOLDERS ================= -->
     <section id="agents">
       <div class="wrap">
-        <div class="sec-head rv" id="multi-agent">
-          <div class="kicker">Agentic AI · Multi-Agent Systems</div>
-          <h2>Agent squads that check their own work</h2>
-          <p>Every multi-agent system I build lives here — agents that talk to each other, call real tools, review and revise each other's work, and escalate to a human when they should. Each project has its video and the real result of its run. Demo data is fictional and labelled.</p>
-          <p class="mono" id="multiAgentCount" style="margin-top:10px;color:var(--teal);font-weight:600"></p>
+        <div class="sec-head rv">
+          <div class="kicker">Project Folders</div>
+          <h2>Open a folder, see the work inside</h2>
+          <p>Projects are organised into folders so this page stays short. Click a folder to see every project in that category — each with its video, description and the real result of its run.</p>
         </div>
-        <div class="proj-grid" id="multiAgentGrid"></div>
-        <div class="agent-cta rv"><a class="btn btn-amber" href="#contact">Want a multi-agent system for your business? DM me →</a></div>
+        <div class="folder-grid">
+          <a class="folder-card rv" href="agents.html">
+            <figure><img src="assets/agents/lead-qualifier-squad-poster.jpg" alt="Agentic AI / Multi-Agent Systems" loading="lazy" /><span class="folder-tab">📁 FOLDER</span></figure>
+            <div class="folder-body">
+              <h3>Agentic AI / Multi-Agent Systems</h3>
+              <p>Agent squads that talk to each other, call real tools, review and revise each other's work, and escalate to a human when they should. New systems are added inside as they are built.</p>
+              <div class="folder-meta"><span class="folder-count" data-agent-count>13 projects</span><span class="folder-open">Open folder →</span></div>
+            </div>
+          </a>
+          <a class="folder-card rv rv-d1" href="automation.html">
+            <figure><img src="assets/automation/n8n-workflow-01-thumbnail-landscape-1280x720.png" alt="AI Automation Workflows" loading="lazy" /><span class="folder-tab">📁 FOLDER</span></figure>
+            <div class="folder-body">
+              <h3>AI Automation Workflows</h3>
+              <p>n8n automations that run themselves — lead capture, uptime monitoring and daily digests — each with its demo video and the workflow JSON to inspect.</p>
+              <div class="folder-meta"><span class="folder-count" data-automation-count>3 workflows</span><span class="folder-open">Open folder →</span></div>
+            </div>
+          </a>
+        </div>
         <div class="sec-head rv" style="margin-top:3rem">
           <div class="kicker">Recent Work</div>
           <h2>Latest builds</h2>
@@ -627,68 +668,6 @@
       </div>
     </section>
 
-    <!-- ================= AUTOMATION ================= -->
-    <section id="automation">
-      <div class="wrap">
-        <div class="sec-head rv">
-          <div class="kicker">Automation</div>
-          <h2>Workflows that run themselves</h2>
-          <p>Real n8n automations solving real problems — each one built and tested live, with the workflow itself to prove it.</p>
-        </div>
-        <div class="proj-grid">
-
-          <article class="proj rv">
-            <figure class="auto-media"><video controls preload="metadata" poster="assets/automation/n8n-workflow-01-thumbnail-landscape-1280x720.png"><source src="assets/automation/n8n-workflow-01-demo-video-v4.mp4" type="video/mp4" /></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> TESTED LIVE</span>
-              <h3>Lead Capture — Website Form to Telegram + Sheet</h3>
-              <p>A visitor fills in a website contact form — and the business finds out instantly. The workflow sends a Telegram alert the moment a lead arrives and saves the lead to a log automatically, so no lead is ever missed.</p>
-              <div class="metrics">
-                <span>Instant Telegram alert</span><span>Lead saved automatically</span><span>Form → Telegram → CSV</span>
-              </div>
-              <div class="stack"><span>n8n</span><span>Telegram</span><span>Form Trigger</span><span>CSV</span></div>
-              <div class="proj-links">
-                <a class="l-live" href="https://www.linkedin.com/feed/update/urn:li:activity:7529780792143699968/" target="_blank" rel="noopener">LinkedIn Post ↗</a>
-                <a class="l-code" href="assets/automation/n8n-workflow-01-lead-capture.json" target="_blank" rel="noopener">Workflow JSON</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj rv">
-            <figure class="auto-media"><video controls preload="metadata" poster="assets/automation/n8n-workflow-02-cover-landscape-1280x720.png"><source src="assets/automation/n8n-workflow-02-demo-video-final-no-captions.mp4" type="video/mp4" /></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> TESTED LIVE</span>
-              <h3>Site Uptime Monitor — Hourly Checks, Instant Telegram Alerts</h3>
-              <p>A website goes down at 2 AM and nobody notices until a customer complains the next morning. This workflow checks all six live sites every hour — portfolio, GTA 6 hub, MedVision, calling agent, WhatsApp shop assistant, Elumi — and the moment one goes down, a Telegram alert names the site and the problem within seconds. No more finding out from customers. No more silent downtime.</p>
-              <div class="metrics">
-                <span>Hourly check of 6 live sites</span><span>Telegram alert in seconds</span><span>Site + problem named</span>
-              </div>
-              <div class="stack"><span>n8n</span><span>Telegram</span><span>HTTP Request</span><span>Schedule Trigger</span></div>
-              <div class="proj-links">
-                <a class="l-code" href="assets/automation/n8n-workflow-02-site-uptime-monitor.json" target="_blank" rel="noopener">Workflow JSON</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="proj rv">
-            <figure class="auto-media"><video controls preload="metadata" poster="assets/automation/n8n-workflow-03-cover-landscape-1280x720.png"><source src="assets/automation/n8n-workflow-03-demo-video-final-v3.mp4" type="video/mp4" /></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> TESTED LIVE</span>
-              <h3>Remote AI Jobs Digest — Fresh AI Roles Every Morning</h3>
-              <p>Job hunting means opening ten tabs every morning and scrolling the same listings. Every morning at 8 AM, this workflow pulls fresh remote AI roles from Remotive, filters out everything that isn't AI or automation, and sends one clean Telegram digest — title, company, link. Eight roles. One message. Zero scrolling.</p>
-              <div class="metrics">
-                <span>Daily 8 AM digest</span><span>Remotive → AI filter</span><span>Title, company, link</span>
-              </div>
-              <div class="stack"><span>n8n</span><span>Telegram</span><span>Remotive</span><span>Schedule Trigger</span></div>
-              <div class="proj-links">
-                <a class="l-code" href="assets/automation/n8n-workflow-03-remote-ai-jobs-digest.json" target="_blank" rel="noopener">Workflow JSON</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
 
     <!-- ================= SKILLS ================= -->
     <section id="skills">
@@ -876,6 +855,7 @@
     </footer>
 
     <script src="assets/agents/projects.js"></script>
+    <script src="assets/automation/projects.js"></script>
     <script>
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

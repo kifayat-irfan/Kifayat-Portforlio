@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "Contract Checker Squad — 5 agents check a contract before you sign",
+    date: "19 Dec 2026", badge: "MULTI-AGENT · LEGAL ADMIN",
+    video: "assets/agents/contract-checker-squad.mp4", poster: "assets/agents/contract-checker-squad-poster.jpg", vertical: true,
+    description: "A legal-admin team of AI agents that reads a contract, hunts risky clauses, scores the risk and writes safer wording — then a final checker rejects fixes that are still unfair. Nothing is signed by the agents.",
+    agents: "Doc Reader · Clause Hunter · Risk Checker · Fix Writer · Final Checker",
+    result: "Unlimited-liability clause scored 9/10; a $10,000 cap draft was rejected against the $120,000 contract and revised to 12 months of fees; 90-day payment fixed to 14 days; auto-renewal flagged for a human lawyer.",
+    metrics: ["Risk 9/10 caught", "Weak cap rejected → revised", "Flagged for human lawyer", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Legal Admin"]
+  },
+  {
+    title: "Stock Guard Squad — 5 agents stop stock-outs and overspending",
+    date: "19 Dec 2026", badge: "MULTI-AGENT · E-COMMERCE AUTOMATION",
+    video: "assets/agents/stock-guard-squad.mp4", poster: "assets/agents/stock-guard-squad-poster.jpg", vertical: true,
+    description: "An e-commerce team of AI agents that watches stock levels, counts sales, forecasts when items run out and writes purchase orders — with a budget checker that cuts any order over the cap.",
+    agents: "Stock Watcher · Sales Counter · Forecaster · Order Writer · Budget Checker",
+    result: "Shampoo (12 left, selling 4/day) forecast empty in 3 days; a $900 draft order was cut to 120 bottles = $540 inside the $600 cap; healthy soap needed no order; a discontinued item was escalated to a human.",
+    metrics: ["Empty in 3 days forecast", "$900 → $540 inside cap", "1 escalated to human", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "E-commerce"]
+  },
+  {
+    title: "Review Reply Squad — 5 agents answer reviews safely",
+    date: "19 Dec 2026", badge: "MULTI-AGENT · REPUTATION AUTOMATION",
+    video: "assets/agents/review-reply-squad.mp4", poster: "assets/agents/review-reply-squad-poster.jpg", vertical: true,
+    description: "A reputation team of AI agents that reads customer reviews, checks the mood, writes replies and safety-checks every word before posting — unsafe promises are rewritten and a manager is alerted.",
+    agents: "Review Reader · Mood Checker · Reply Writer · Safety Checker · Poster",
+    result: "Happy 5-star reply posted; an angry 1-star draft promising a free dinner and a phone number was caught and rewritten safe, manager alerted; a copy-paste fake review was blocked and never answered.",
+    metrics: ["Unsafe draft caught → rewritten", "Fake review blocked", "Manager alerted", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Reputation Automation"]
+  },
+  {
     title: "Lead Qualifier Squad — 5 agents find the real buyers",
     date: "18 Dec 2026", badge: "MULTI-AGENT · SALES AUTOMATION",
     video: "assets/agents/lead-qualifier-squad.mp4", poster: "assets/agents/lead-qualifier-squad-poster.jpg", vertical: true,
@@ -105,6 +135,9 @@ window.MULTI_AGENT_PROJECTS = [
 ];
 
 (function () {
+  document.querySelectorAll("[data-agent-count]").forEach(function (el) {
+    el.textContent = window.MULTI_AGENT_PROJECTS.length + " projects inside";
+  });
   var grid = document.getElementById("multiAgentGrid");
   if (!grid || !window.MULTI_AGENT_PROJECTS) return;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
