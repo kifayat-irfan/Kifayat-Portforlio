@@ -1,0 +1,128 @@
+/* Agentic AI / Multi-Agent Systems — data-driven project list.
+   To add a new project: copy its compressed video + poster into assets/agents/,
+   prepend one entry below (newest first), then redeploy. No HTML edit needed. */
+window.MULTI_AGENT_PROJECTS = [
+  {
+    title: "Lead Qualifier Squad — 5 agents find the real buyers",
+    date: "18 Dec 2026", badge: "MULTI-AGENT · SALES AUTOMATION",
+    video: "assets/agents/lead-qualifier-squad.mp4", poster: "assets/agents/lead-qualifier-squad-poster.jpg", vertical: true,
+    description: "A sales team of AI agents that reads new leads, scores them, researches the company and writes a personal first message — then a checker agent rejects anything generic and sends it back for a rewrite.",
+    agents: "Lead Scout · Lead Scorer · Researcher · Message Writer · Quality Checker",
+    result: "Hot lead scored 98/100; generic email rejected and rewritten personal; weak lead sent to nurture; competitor lead blocked.",
+    metrics: ["98/100 hot lead", "Review → rewrite loop", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Sales Automation"]
+  },
+  {
+    title: "Clinic Booking Squad — 4 agents run the front desk",
+    date: "18 Dec 2026", badge: "MULTI-AGENT · HEALTHCARE ADMIN",
+    video: "assets/agents/clinic-booking-squad.mp4", poster: "assets/agents/clinic-booking-squad-poster.jpg", vertical: true,
+    description: "A clinic front desk run by AI agents: they read booking requests, find free slots, stop double-bookings, and hand anything urgent to a human instead of guessing.",
+    agents: "Scheduler · Slot Finder · Clash Guard · Reminder Sender",
+    result: "2 patients booked; a double-booking was stopped and an alternative slot confirmed with the patient; a chest-pain case was escalated to a nurse, not auto-booked.",
+    metrics: ["2 booked", "Double-booking stopped", "Urgent case escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Healthcare Admin"]
+  },
+  {
+    title: "Refund Rescue Squad — 5 agents handle refunds safely",
+    date: "18 Dec 2026", badge: "MULTI-AGENT · E-COMMERCE AUTOMATION",
+    video: "assets/agents/refund-rescue-squad.mp4", poster: "assets/agents/refund-rescue-squad-poster.jpg", vertical: true,
+    description: "An e-commerce refund team of AI agents: they read customer messages, check the order and the policy, decide, and reply — checking each other's maths before any money moves.",
+    agents: "Listener · Policy Checker · Order Hunter · Decider · Sender",
+    result: "$120 damaged-item refund approved after the Policy Checker caught shipping wrongly added ($132 draft revised to $120); a duplicate refund was blocked; an out-of-window request was escalated to a human.",
+    metrics: ["$132 → $120 corrected", "Duplicate blocked", "1 escalated to human", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "E-commerce"]
+  },
+  {
+    title: "Invoice Ops Squad — 5 agents process invoices end to end",
+    date: "17 Dec 2026", badge: "MULTI-AGENT · FINANCE AUTOMATION",
+    video: "assets/agents/invoice-ops-squad.mp4", poster: "assets/agents/invoice-ops-squad-poster.jpg", vertical: true,
+    description: "A finance team of AI agents that reads invoices, checks the totals, guards against duplicates and schedules payments — sending wrong invoices back for correction instead of paying them.",
+    agents: "Intake · Validator · Fraud Guard · Approver · Reporter",
+    result: "Invoice INV-1041 approved ($847); INV-1042 corrected and approved ($1,485); duplicate INV-1039 blocked before payment.",
+    metrics: ["2 approved", "1 corrected", "1 duplicate blocked", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Finance Ops"]
+  },
+  {
+    title: "Support Squad — 6 agents run a helpdesk",
+    date: "12 Dec 2026", badge: "LIVE RECORDING · MULTI-AGENT",
+    video: "assets/agents/support-squad.mp4", poster: "assets/agents/support-squad-poster.jpg",
+    description: "Six LangGraph agents triage, draft, guardrail-check and log support requests for TaskNest, a fictional demo company. A guardrail escalation and a knowledge-base miss both trigger clarification instead of a guessed answer. Recorded live while the system ran.",
+    agents: "Triage · Knowledge search · Drafting · Guardrails · Logging · Escalation",
+    result: "17 agent messages and 3 LLM calls in the recorded run, with a guardrail escalation handled safely.",
+    metrics: ["17 agent messages", "3 LLM calls", "Guardrail escalation", "Fictional demo data"],
+    stack: ["LangGraph", "Python", "Multi-Agent", "Guardrails"]
+  },
+  {
+    title: "Code Review Squad — 7 agents review & verify",
+    date: "12 Dec 2026", badge: "LIVE RECORDING · MULTI-AGENT",
+    video: "assets/agents/code-review-squad.mp4", poster: "assets/agents/code-review-squad-poster.jpg",
+    description: "Seven agents hunt bugs, scan for security issues, write tests and verify the fix: the squad FAILs the original code, then passes 7/7 tests after the patch. Recorded live, end to end.",
+    agents: "Bug hunter · Security scanner · Test writer · Fixer · Verifier + reviewers",
+    result: "4 bugs and 4 security findings caught; FAIL → fix → 7/7 tests PASS.",
+    metrics: ["4 bugs found", "4 security findings", "FAIL → fix → 7/7 PASS"],
+    stack: ["LangGraph", "Python", "Code Review", "Testing"]
+  },
+  {
+    title: "Meeting-to-Action Squad — 6 agents, zero dropped tasks",
+    date: "12 Dec 2026", badge: "LIVE RECORDING · MULTI-AGENT",
+    video: "assets/agents/meeting-squad.mp4", poster: "assets/agents/meeting-squad-poster.jpg",
+    description: "Six agents turn a meeting transcript into owners, deadlines and follow-up drafts — and flag what they cannot verify instead of inventing it. Recorded live.",
+    agents: "Transcript reader · Action extractor · Owner/deadline checker · Verifier · Draft writer",
+    result: "10 action items extracted (5 verified, 5 flagged); all 3 planted traps in the transcript were caught.",
+    metrics: ["10 action items", "5 verified · 5 flagged", "3/3 traps caught"],
+    stack: ["LangGraph", "Python", "Automation", "Verification"]
+  },
+  {
+    title: "Content Squad — agents plan, write & critique",
+    date: "Dec 2026", badge: "DEMO VIDEO · MULTI-AGENT",
+    video: "assets/agents/content-squad.mp4", poster: "assets/agents/content-squad-poster.jpg",
+    description: "A LangGraph content team that researches, drafts and critiques its own output before anything ships — the same pattern behind my daily AI-news posts. A human approves before posting.",
+    agents: "Researcher · Writer · Critic · Editor",
+    result: "Research → draft → critique loop with human approval before anything is posted.",
+    metrics: ["Research → draft → critique", "Human approves before posting"],
+    stack: ["LangGraph", "Python", "Content Ops"]
+  },
+  {
+    title: "Research Squad — cited briefs, checked claims",
+    date: "Dec 2026", badge: "MULTI-AGENT · CITED BRIEFS",
+    poster: "assets/agents/research-squad-poster.jpg",
+    description: "Scout, Analyst and Writer agents produce a 1-page brief where every claim carries an inline citation; the Analyst reviews the draft and forces one refinement round if anything is uncited. Video coming soon — transcript and output in the repo.",
+    agents: "Scout · Analyst · Writer",
+    result: "13 sources, 8 facts (7 corroborated), every claim cited.",
+    metrics: ["13 sources", "8 facts · 7 corroborated", "Every claim cited"],
+    stack: ["LangGraph", "Python", "Web Research", "RAG"]
+  },
+  {
+    title: "Lead-Gen Squad — find, enrich, draft",
+    date: "Dec 2026", badge: "MULTI-AGENT · DRAFTS ONLY",
+    poster: "assets/agents/leadgen-squad-poster.jpg",
+    description: "Finder, Enricher and Outreach Drafter agents locate real businesses in a niche, pull contact details and pain points from their websites, and draft personalised outreach. Drafts only — nothing is ever sent automatically; a human sends, always.",
+    agents: "Finder · Enricher · Outreach Drafter",
+    result: "Personalised outreach drafts grounded in real business websites, ready for human review.",
+    metrics: ["3 agents", "Grounded in real websites", "Human sends, always"],
+    stack: ["LangGraph", "Python", "Lead Generation"]
+  }
+];
+
+(function () {
+  var grid = document.getElementById("multiAgentGrid");
+  if (!grid || !window.MULTI_AGENT_PROJECTS) return;
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  grid.innerHTML = window.MULTI_AGENT_PROJECTS.map(function (p) {
+    var media = p.video
+      ? '<figure class="agent-media' + (p.vertical ? " vertical" : "") + '"><video controls preload="none" playsinline poster="' + esc(p.poster) + '" src="' + esc(p.video) + '"></video></figure>'
+      : '<figure class="agent-media"><img src="' + esc(p.poster) + '" alt="' + esc(p.title) + '" loading="lazy" /></figure>';
+    return '<article class="proj">' + media +
+      '<div class="proj-body">' +
+      '<span class="live-badge"><i></i> ' + esc(p.badge) + " · " + esc(p.date) + "</span>" +
+      "<h3>" + esc(p.title) + "</h3>" +
+      "<p>" + esc(p.description) + "</p>" +
+      '<p class="agent-roles"><strong>Agents:</strong> ' + esc(p.agents) + "</p>" +
+      '<p class="agent-result"><strong>Result:</strong> ' + esc(p.result) + "</p>" +
+      '<div class="metrics">' + p.metrics.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + "</div>" +
+      '<div class="stack">' + p.stack.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("") + "</div>" +
+      "</div></article>";
+  }).join("");
+  var count = document.getElementById("multiAgentCount");
+  if (count) count.textContent = window.MULTI_AGENT_PROJECTS.length + " multi-agent systems so far — new ones are added here as they are built, each with its video.";
+})();

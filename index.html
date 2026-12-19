@@ -229,6 +229,14 @@
       .proj figure.auto-media { aspect-ratio: 16/9; background: #000; }
       .proj figure.auto-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+
+      /* ---------- multi-agent category ---------- */
+      .agent-media { aspect-ratio: 16/10; background:#000; }
+      .agent-media.vertical { aspect-ratio: 9/13; }
+      .agent-media video, .agent-media img { width:100%; height:100%; object-fit:cover; display:block; }
+      .agent-roles, .agent-result { font-size:.88rem !important; }
+      .agent-cta { margin-top:34px; text-align:center; }
+
       /* ---------- skills ---------- */
       .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 16px 0; margin-bottom: 40px;
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -370,7 +378,7 @@
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
-          <a href="#agents">AI Agents</a>
+          <a href="#agents">Multi-Agent AI</a>
           <a href="#automation">Automation</a>
           <a href="#skills">Skills</a>
           <a href="#journey">Journey</a>
@@ -561,72 +569,20 @@
     <!-- ================= AI AGENTS ================= -->
     <section id="agents">
       <div class="wrap">
-        <div class="sec-head rv">
-          <div class="kicker">AI Agents · Multi-Agent Systems</div>
+        <div class="sec-head rv" id="multi-agent">
+          <div class="kicker">Agentic AI · Multi-Agent Systems</div>
           <h2>Agent squads that check their own work</h2>
-          <p>LangGraph multi-agent systems recorded live while they run — agents that hand work to each other, guardrail-check each other, and flag what they cannot verify. Demo data is fictional and labelled.</p>
+          <p>Every multi-agent system I build lives here — agents that talk to each other, call real tools, review and revise each other's work, and escalate to a human when they should. Each project has its video and the real result of its run. Demo data is fictional and labelled.</p>
+          <p class="mono" id="multiAgentCount" style="margin-top:10px;color:var(--teal);font-weight:600"></p>
+        </div>
+        <div class="proj-grid" id="multiAgentGrid"></div>
+        <div class="agent-cta rv"><a class="btn btn-amber" href="#contact">Want a multi-agent system for your business? DM me →</a></div>
+        <div class="sec-head rv" style="margin-top:3rem">
+          <div class="kicker">Recent Work</div>
+          <h2>Latest builds</h2>
+          <p>Recent projects from my skill set: native tool calling, CRM pipeline automation, and voice AI.</p>
         </div>
         <div class="proj-grid">
-          <article class="proj rv">
-            <figure><video controls preload="none" poster="assets/agents/support-squad-poster.jpg" src="assets/agents/support-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> LIVE RECORDING · MULTI-AGENT</span>
-              <h3>Support Squad — 6 agents run a helpdesk</h3>
-              <p>Six LangGraph agents triage, draft, guardrail-check and log support requests for TaskNest, a fictional demo company. A guardrail escalation and a knowledge-base miss both trigger clarification instead of a guessed answer. Recorded live while the system ran.</p>
-              <div class="metrics"><span>17 agent messages</span><span>3 LLM calls</span><span>Guardrail escalation</span><span>Fictional demo data</span></div>
-              <div class="stack"><span>LangGraph</span><span>Python</span><span>Multi-Agent</span><span>Guardrails</span></div>
-            </div>
-          </article>
-          <article class="proj rv">
-            <figure><video controls preload="none" poster="assets/agents/code-review-squad-poster.jpg" src="assets/agents/code-review-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> LIVE RECORDING · MULTI-AGENT</span>
-              <h3>Code Review Squad — 7 agents review &amp; verify</h3>
-              <p>Seven agents hunt bugs, scan for security issues, write tests and verify the fix: the squad FAILs the original code, then passes 7/7 tests after the patch. Recorded live, end to end.</p>
-              <div class="metrics"><span>4 bugs found</span><span>4 security findings</span><span>FAIL → fix → 7/7 PASS</span></div>
-              <div class="stack"><span>LangGraph</span><span>Python</span><span>Code Review</span><span>Testing</span></div>
-            </div>
-          </article>
-          <article class="proj rv">
-            <figure><video controls preload="none" poster="assets/agents/meeting-squad-poster.jpg" src="assets/agents/meeting-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> LIVE RECORDING · MULTI-AGENT</span>
-              <h3>Meeting-to-Action Squad — 6 agents, zero dropped tasks</h3>
-              <p>Six agents turn a meeting transcript into owners, deadlines and follow-up drafts — and flag what they cannot verify. All 3 planted traps in the transcript were caught. Recorded live.</p>
-              <div class="metrics"><span>10 action items</span><span>5 verified · 5 flagged</span><span>3/3 traps caught</span></div>
-              <div class="stack"><span>LangGraph</span><span>Python</span><span>Automation</span><span>Verification</span></div>
-            </div>
-          </article>
-          <article class="proj rv">
-            <figure><video controls preload="none" poster="assets/agents/content-squad-poster.jpg" src="assets/agents/content-squad.mp4" style="width:100%;display:block;border-radius:inherit"></video></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> DEMO VIDEO · MULTI-AGENT</span>
-              <h3>Content Squad — agents plan, write &amp; critique</h3>
-              <p>A LangGraph content team that researches, drafts and critiques its own output before anything ships — the same pattern behind my daily AI-news posts.</p>
-              <div class="metrics"><span>Research → draft → critique</span><span>Human approves before posting</span></div>
-              <div class="stack"><span>LangGraph</span><span>Python</span><span>Content Ops</span></div>
-            </div>
-          </article>
-          <article class="proj rv">
-            <figure><img src="assets/agents/research-squad-poster.jpg" alt="Research Squad — cited briefs, checked claims" loading="lazy" /></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> MULTI-AGENT · CITED BRIEFS</span>
-              <h3>Research Squad — cited briefs, checked claims</h3>
-              <p>Scout, Analyst and Writer agents produce a 1-page brief where every claim carries an inline citation; the Analyst reviews the draft and forces one refinement round if anything is uncited. Video coming soon — transcript and output in the repo.</p>
-              <div class="metrics"><span>13 sources</span><span>8 facts · 7 corroborated</span><span>Every claim cited</span></div>
-              <div class="stack"><span>LangGraph</span><span>Python</span><span>Web Research</span><span>RAG</span></div>
-            </div>
-          </article>
-          <article class="proj rv">
-            <figure><img src="assets/agents/leadgen-squad-poster.jpg" alt="Lead-Gen Squad — find, enrich, draft" loading="lazy" /></figure>
-            <div class="proj-body">
-              <span class="live-badge"><i></i> MULTI-AGENT · DRAFTS ONLY</span>
-              <h3>Lead-Gen Squad — find, enrich, draft</h3>
-              <p>Finder, Enricher and Outreach Drafter agents locate real businesses in a niche, pull contact details and pain points from their websites, and draft personalised outreach. Drafts only — nothing is ever sent automatically.</p>
-              <div class="metrics"><span>3 agents</span><span>Grounded in real websites</span><span>Human sends, always</span></div>
-              <div class="stack"><span>LangGraph</span><span>Python</span><span>Lead Generation</span></div>
-            </div>
-          </article>
           <article class="proj rv">
             <figure><img src="assets/agents/nextjs-support-desk.jpg" alt="AI Support Desk — Next.js + TypeScript" loading="lazy" /></figure>
             <div class="proj-body">
@@ -637,13 +593,6 @@
               <div class="stack"><span>Next.js</span><span>React</span><span>TypeScript</span><span>SQLite</span><span>Docker</span></div>
             </div>
           </article>
-        </div>
-        <div class="sec-head rv" style="margin-top:3rem">
-          <div class="kicker">Recent Work</div>
-          <h2>Latest builds</h2>
-          <p>Recent projects from my skill set: native tool calling, CRM pipeline automation, and voice AI.</p>
-        </div>
-        <div class="proj-grid">
           <article class="proj rv">
             <figure><img src="assets/agents/support-squad-poster.jpg" alt="Tool-Calling Ops Agent" loading="lazy" /></figure>
             <div class="proj-body">
@@ -926,6 +875,7 @@
       </div>
     </footer>
 
+    <script src="assets/agents/projects.js"></script>
     <script>
       (function () {
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
