@@ -5,7 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="n8n AI automation workflows by Kifayat Irfan — demo videos and workflow JSON." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="assets/profile.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI Automation Workflows — Kifayat Irfan" />
+    <meta property="og:description" content="n8n automation workflows by Kifayat Irfan — lead capture, uptime monitoring and daily digests, each with demo video and workflow JSON." />
+    <meta property="og:url" content="https://kifayat-portfolio-kifayat-irfan-s-projects.vercel.app/automation" />
+    <meta property="og:image" content="https://kifayat-portfolio-kifayat-irfan-s-projects.vercel.app/assets/profile.webp" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://kifayat-portfolio-kifayat-irfan-s-projects.vercel.app/automation" />
+
     <title>AI Automation Workflows — Kifayat Irfan</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -415,6 +423,8 @@
       <p class="mono" id="automationCount" style="margin-top:14px;color:#f0b64a;font-weight:600"></p>
     </div></header>
     <section><div class="wrap">
+      <p><label class="mono" for="autoSearch">Search workflows</label><br /><input id="autoSearch" type="search" placeholder="e.g. lead, uptime, digest, Telegram…" style="width:100%;max-width:520px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit" /></p>
+      <p class="mono" id="autoSearchCount" aria-live="polite"></p>
       <div class="proj-grid" id="automationGrid"></div>
       <div class="agent-cta"><a class="btn btn-amber" href="index.html#contact">Want an automation like this for your business? DM me →</a></div>
       <p style="text-align:center;margin-top:26px"><a class="back-link" href="index.html">← Back to homepage</a></p>

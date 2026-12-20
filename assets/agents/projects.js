@@ -136,7 +136,7 @@ window.MULTI_AGENT_PROJECTS = [
     title: "Content Squad — agents plan, write & critique",
     date: "Dec 2026", badge: "DEMO VIDEO · MULTI-AGENT",
     video: "assets/agents/content-squad.mp4", poster: "assets/agents/content-squad-poster.jpg",
-    description: "A LangGraph content team that researches, drafts and critiques its own output before anything ships — the same pattern behind my daily AI-news posts. A human approves before posting.",
+    description: "A LangGraph content team that researches, drafts and critiques its own output before anything ships — the same research-draft-critique pattern I use for content work. A human approves before posting.",
     agents: "Researcher · Writer · Critic · Editor",
     result: "Research → draft → critique loop with human approval before anything is posted.",
     metrics: ["Research → draft → critique", "Human approves before posting"],
@@ -188,4 +188,22 @@ window.MULTI_AGENT_PROJECTS = [
   }).join("");
   var count = document.getElementById("multiAgentCount");
   if (count) count.textContent = window.MULTI_AGENT_PROJECTS.length + " multi-agent systems so far — new ones are added here as they are built, each with its video.";
+})();
+
+/* Live search filter (added 20 Dec 2026) */
+(function () {
+  var input = document.getElementById("agentSearch");
+  var grid = document.getElementById("multiAgentGrid");
+  var count = document.getElementById("agentSearchCount");
+  if (!input || !grid) return;
+  function apply() {
+    var q = input.value.trim().toLowerCase(), shown = 0;
+    grid.querySelectorAll("article").forEach(function (card) {
+      var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    if (count) count.textContent = q ? shown + " matching project" + (shown === 1 ? "" : "s") : "";
+  }
+  input.addEventListener("input", apply);
 })();

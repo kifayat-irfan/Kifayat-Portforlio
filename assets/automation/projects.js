@@ -7,7 +7,7 @@ window.AUTOMATION_PROJECTS = [
     badge: "TESTED LIVE · n8n",
     video: "assets/automation/n8n-workflow-03-demo-video-final-v3.mp4",
     poster: "assets/automation/n8n-workflow-03-cover-landscape-1280x720.png",
-    description: "Job hunting means opening ten tabs every morning and scrolling the same listings. Every morning at 8 AM, this workflow pulls fresh remote AI roles from Remotive, filters out everything that isn't AI or automation, and sends one clean Telegram digest — title, company, link. Eight roles. One message. Zero scrolling.",
+    description: "Job hunting means opening ten tabs every morning and scrolling the same listings. Every morning at 8 AM, this workflow pulls fresh remote AI roles from Remotive, filters out everything that isn't AI or automation, and sends one clean Telegram digest — title, company, link. One clean message instead of ten tabs.",
     metrics: ["Daily 8 AM digest", "Remotive → AI filter", "Title, company, link"],
     stack: ["n8n", "Telegram", "Remotive", "Schedule Trigger"],
     links: [{ label: "Workflow JSON", href: "assets/automation/n8n-workflow-03-remote-ai-jobs-digest.json" }]
@@ -18,7 +18,7 @@ window.AUTOMATION_PROJECTS = [
     video: "assets/automation/n8n-workflow-02-demo-video-final-no-captions.mp4",
     poster: "assets/automation/n8n-workflow-02-cover-landscape-1280x720.png",
     description: "A website goes down at 2 AM and nobody notices until a customer complains the next morning. This workflow checks all six live sites every hour — portfolio, GTA 6 hub, MedVision, calling agent, WhatsApp shop assistant, Elumi — and the moment one goes down, a Telegram alert names the site and the problem within seconds. No more finding out from customers. No more silent downtime.",
-    metrics: ["Hourly check of 6 live sites", "Telegram alert in seconds", "Site + problem named"],
+    metrics: ["Hourly live-site checks", "Telegram alert in seconds", "Site + problem named"],
     stack: ["n8n", "Telegram", "HTTP Request", "Schedule Trigger"],
     links: [{ label: "Workflow JSON", href: "assets/automation/n8n-workflow-02-site-uptime-monitor.json" }]
   },
@@ -63,4 +63,22 @@ window.AUTOMATION_PROJECTS = [
       (links ? '<div class="proj-links">' + links + "</div>" : "") +
       "</div></article>";
   }).join("");
+})();
+
+/* Live search filter (added 20 Dec 2026) */
+(function () {
+  var input = document.getElementById("autoSearch");
+  var grid = document.getElementById("automationGrid");
+  var count = document.getElementById("autoSearchCount");
+  if (!input || !grid) return;
+  function apply() {
+    var q = input.value.trim().toLowerCase(), shown = 0;
+    grid.querySelectorAll("article").forEach(function (card) {
+      var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      card.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    if (count) count.textContent = q ? shown + " matching project" + (shown === 1 ? "" : "s") : "";
+  }
+  input.addEventListener("input", apply);
 })();
