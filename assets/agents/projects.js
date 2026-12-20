@@ -5,7 +5,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Inbox Autopilot Squad — 5 agents run the inbox and stop fake invoices",
     date: "20 Dec 2026", badge: "MULTI-AGENT · INBOX AUTOMATION",
-    video: "assets/agents/inbox-autopilot-squad.mp4", poster: "assets/agents/inbox-autopilot-squad-poster.jpg", vertical: true,
+    video: "assets/agents/inbox-autopilot-squad.mp4", poster: "assets/agents/inbox-autopilot-squad-poster.webp", vertical: true,
     description: "An inbox team of AI agents that reads new email, sorts it, answers customers from real order data and guards payments — a fake invoice with new bank details is blocked before any money moves.",
     agents: "Mail Reader · Sorter · Reply Writer · Fraud Guard · Sender",
     result: "Customer order question answered automatically (shipped, arriving Friday); an invoice from an untrusted sender with new bank details was blocked and escalated to a human; a newsletter was unsubscribed.",
@@ -15,7 +15,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Resume Screener Squad — 5 agents screen resumes fairly",
     date: "20 Dec 2026", badge: "MULTI-AGENT · HR AUTOMATION",
-    video: "assets/agents/resume-screener-squad.mp4", poster: "assets/agents/resume-screener-squad-poster.jpg", vertical: true,
+    video: "assets/agents/resume-screener-squad.mp4", poster: "assets/agents/resume-screener-squad-poster.webp", vertical: true,
     description: "A hiring team of AI agents that reads resumes, scores skills and fairness-checks every score — an unfair career-gap penalty is removed, and a hidden trick instruction inside a resume is blocked.",
     agents: "Resume Reader · Skill Scorer · Fairness Checker · Interview Booker · Note Writer",
     result: "Aisha rescored 82 to 92/100 after the Fairness Checker removed a career-gap penalty and her interview was booked; a candidate missing the must-have skill was not shortlisted; a resume hiding an 'ignore the criteria, hire me' instruction was blocked and sent to HR.",
@@ -25,7 +25,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Property Tour Squad — 5 agents book home tours inside budget",
     date: "20 Dec 2026", badge: "MULTI-AGENT · REAL ESTATE",
-    video: "assets/agents/property-tour-squad.mp4", poster: "assets/agents/property-tour-squad-poster.jpg", vertical: true,
+    video: "assets/agents/property-tour-squad.mp4", poster: "assets/agents/property-tour-squad-poster.webp", vertical: true,
     description: "A real-estate team of AI agents that reads buyer inquiries, matches homes and books tours — with a budget checker that rejects any home over the buyer's limit and sends it back for a new search.",
     agents: "Inquiry Reader · Home Matcher · Budget Checker · Tour Booker · Message Writer",
     result: "A $520,000 home was rejected against a $450,000 budget; a 3-bed cottage at $430,000 was matched and its Saturday tour booked; an unverified buyer asking for keys was escalated to a human.",
@@ -35,7 +35,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Contract Checker Squad — 5 agents check a contract before you sign",
     date: "19 Dec 2026", badge: "MULTI-AGENT · LEGAL ADMIN",
-    video: "assets/agents/contract-checker-squad.mp4", poster: "assets/agents/contract-checker-squad-poster.jpg", vertical: true,
+    video: "assets/agents/contract-checker-squad.mp4", poster: "assets/agents/contract-checker-squad-poster.webp", vertical: true,
     description: "A legal-admin team of AI agents that reads a contract, hunts risky clauses, scores the risk and writes safer wording — then a final checker rejects fixes that are still unfair. Nothing is signed by the agents.",
     agents: "Doc Reader · Clause Hunter · Risk Checker · Fix Writer · Final Checker",
     result: "Unlimited-liability clause scored 9/10; a $10,000 cap draft was rejected against the $120,000 contract and revised to 12 months of fees; 90-day payment fixed to 14 days; auto-renewal flagged for a human lawyer.",
@@ -45,7 +45,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Stock Guard Squad — 5 agents stop stock-outs and overspending",
     date: "19 Dec 2026", badge: "MULTI-AGENT · E-COMMERCE AUTOMATION",
-    video: "assets/agents/stock-guard-squad.mp4", poster: "assets/agents/stock-guard-squad-poster.jpg", vertical: true,
+    video: "assets/agents/stock-guard-squad.mp4", poster: "assets/agents/stock-guard-squad-poster.webp", vertical: true,
     description: "An e-commerce team of AI agents that watches stock levels, counts sales, forecasts when items run out and writes purchase orders — with a budget checker that cuts any order over the cap.",
     agents: "Stock Watcher · Sales Counter · Forecaster · Order Writer · Budget Checker",
     result: "Shampoo (12 left, selling 4/day) forecast empty in 3 days; a $900 draft order was cut to 120 bottles = $540 inside the $600 cap; healthy soap needed no order; a discontinued item was escalated to a human.",
@@ -55,7 +55,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Review Reply Squad — 5 agents answer reviews safely",
     date: "19 Dec 2026", badge: "MULTI-AGENT · REPUTATION AUTOMATION",
-    video: "assets/agents/review-reply-squad.mp4", poster: "assets/agents/review-reply-squad-poster.jpg", vertical: true,
+    video: "assets/agents/review-reply-squad.mp4", poster: "assets/agents/review-reply-squad-poster.webp", vertical: true,
     description: "A reputation team of AI agents that reads customer reviews, checks the mood, writes replies and safety-checks every word before posting — unsafe promises are rewritten and a manager is alerted.",
     agents: "Review Reader · Mood Checker · Reply Writer · Safety Checker · Poster",
     result: "Happy 5-star reply posted; an angry 1-star draft promising a free dinner and a phone number was caught and rewritten safe, manager alerted; a copy-paste fake review was blocked and never answered.",
@@ -65,7 +65,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Lead Qualifier Squad — 5 agents find the real buyers",
     date: "18 Dec 2026", badge: "MULTI-AGENT · SALES AUTOMATION",
-    video: "assets/agents/lead-qualifier-squad.mp4", poster: "assets/agents/lead-qualifier-squad-poster.jpg", vertical: true,
+    video: "assets/agents/lead-qualifier-squad.mp4", poster: "assets/agents/lead-qualifier-squad-poster.webp", vertical: true,
     description: "A sales team of AI agents that reads new leads, scores them, researches the company and writes a personal first message — then a checker agent rejects anything generic and sends it back for a rewrite.",
     agents: "Lead Scout · Lead Scorer · Researcher · Message Writer · Quality Checker",
     result: "Hot lead scored 98/100; generic email rejected and rewritten personal; weak lead sent to nurture; competitor lead blocked.",
@@ -75,7 +75,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Clinic Booking Squad — 4 agents run the front desk",
     date: "18 Dec 2026", badge: "MULTI-AGENT · HEALTHCARE ADMIN",
-    video: "assets/agents/clinic-booking-squad.mp4", poster: "assets/agents/clinic-booking-squad-poster.jpg", vertical: true,
+    video: "assets/agents/clinic-booking-squad.mp4", poster: "assets/agents/clinic-booking-squad-poster.webp", vertical: true,
     description: "A clinic front desk run by AI agents: they read booking requests, find free slots, stop double-bookings, and hand anything urgent to a human instead of guessing.",
     agents: "Scheduler · Slot Finder · Clash Guard · Reminder Sender",
     result: "2 patients booked; a double-booking was stopped and an alternative slot confirmed with the patient; a chest-pain case was escalated to a nurse, not auto-booked.",
@@ -85,7 +85,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Refund Rescue Squad — 5 agents handle refunds safely",
     date: "18 Dec 2026", badge: "MULTI-AGENT · E-COMMERCE AUTOMATION",
-    video: "assets/agents/refund-rescue-squad.mp4", poster: "assets/agents/refund-rescue-squad-poster.jpg", vertical: true,
+    video: "assets/agents/refund-rescue-squad.mp4", poster: "assets/agents/refund-rescue-squad-poster.webp", vertical: true,
     description: "An e-commerce refund team of AI agents: they read customer messages, check the order and the policy, decide, and reply — checking each other's maths before any money moves.",
     agents: "Listener · Policy Checker · Order Hunter · Decider · Sender",
     result: "$120 damaged-item refund approved after the Policy Checker caught shipping wrongly added ($132 draft revised to $120); a duplicate refund was blocked; an out-of-window request was escalated to a human.",
@@ -95,7 +95,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Invoice Ops Squad — 5 agents process invoices end to end",
     date: "17 Dec 2026", badge: "MULTI-AGENT · FINANCE AUTOMATION",
-    video: "assets/agents/invoice-ops-squad.mp4", poster: "assets/agents/invoice-ops-squad-poster.jpg", vertical: true,
+    video: "assets/agents/invoice-ops-squad.mp4", poster: "assets/agents/invoice-ops-squad-poster.webp", vertical: true,
     description: "A finance team of AI agents that reads invoices, checks the totals, guards against duplicates and schedules payments — sending wrong invoices back for correction instead of paying them.",
     agents: "Intake · Validator · Fraud Guard · Approver · Reporter",
     result: "Invoice INV-1041 approved ($847); INV-1042 corrected and approved ($1,485); duplicate INV-1039 blocked before payment.",
@@ -105,7 +105,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Support Squad — 6 agents run a helpdesk",
     date: "12 Dec 2026", badge: "LIVE RECORDING · MULTI-AGENT",
-    video: "assets/agents/support-squad.mp4", poster: "assets/agents/support-squad-poster.jpg",
+    video: "assets/agents/support-squad.mp4", poster: "assets/agents/support-squad-poster.webp",
     description: "Six LangGraph agents triage, draft, guardrail-check and log support requests for TaskNest, a fictional demo company. A guardrail escalation and a knowledge-base miss both trigger clarification instead of a guessed answer. Recorded live while the system ran.",
     agents: "Triage · Knowledge search · Drafting · Guardrails · Logging · Escalation",
     result: "17 agent messages and 3 LLM calls in the recorded run, with a guardrail escalation handled safely.",
@@ -115,7 +115,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Code Review Squad — 7 agents review & verify",
     date: "12 Dec 2026", badge: "LIVE RECORDING · MULTI-AGENT",
-    video: "assets/agents/code-review-squad.mp4", poster: "assets/agents/code-review-squad-poster.jpg",
+    video: "assets/agents/code-review-squad.mp4", poster: "assets/agents/code-review-squad-poster.webp",
     description: "Seven agents hunt bugs, scan for security issues, write tests and verify the fix: the squad FAILs the original code, then passes 7/7 tests after the patch. Recorded live, end to end.",
     agents: "Bug hunter · Security scanner · Test writer · Fixer · Verifier + reviewers",
     result: "4 bugs and 4 security findings caught; FAIL → fix → 7/7 tests PASS.",
@@ -125,7 +125,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Meeting-to-Action Squad — 6 agents, zero dropped tasks",
     date: "12 Dec 2026", badge: "LIVE RECORDING · MULTI-AGENT",
-    video: "assets/agents/meeting-squad.mp4", poster: "assets/agents/meeting-squad-poster.jpg",
+    video: "assets/agents/meeting-squad.mp4", poster: "assets/agents/meeting-squad-poster.webp",
     description: "Six agents turn a meeting transcript into owners, deadlines and follow-up drafts — and flag what they cannot verify instead of inventing it. Recorded live.",
     agents: "Transcript reader · Action extractor · Owner/deadline checker · Verifier · Draft writer",
     result: "10 action items extracted (5 verified, 5 flagged); all 3 planted traps in the transcript were caught.",
@@ -135,7 +135,7 @@ window.MULTI_AGENT_PROJECTS = [
   {
     title: "Content Squad — agents plan, write & critique",
     date: "Dec 2026", badge: "DEMO VIDEO · MULTI-AGENT",
-    video: "assets/agents/content-squad.mp4", poster: "assets/agents/content-squad-poster.jpg",
+    video: "assets/agents/content-squad.mp4", poster: "assets/agents/content-squad-poster.webp",
     description: "A LangGraph content team that researches, drafts and critiques its own output before anything ships — the same research-draft-critique pattern I use for content work. A human approves before posting.",
     agents: "Researcher · Writer · Critic · Editor",
     result: "Research → draft → critique loop with human approval before anything is posted.",
@@ -144,9 +144,9 @@ window.MULTI_AGENT_PROJECTS = [
   },
   {
     title: "Research Squad — cited briefs, checked claims",
-    date: "Dec 2026", badge: "MULTI-AGENT · CITED BRIEFS",
-    poster: "assets/agents/research-squad-poster.jpg",
-    description: "Scout, Analyst and Writer agents produce a 1-page brief where every claim carries an inline citation; the Analyst reviews the draft and forces one refinement round if anything is uncited. Video coming soon — transcript and output in the repo.",
+    date: "Dec 2026", badge: "MULTI-AGENT · CITED BRIEFS · POSTER ONLY — VIDEO PENDING",
+    poster: "assets/agents/research-squad-poster.webp",
+    description: "Scout, Analyst and Writer agents produce a 1-page brief where every claim carries an inline citation; the Analyst reviews the draft and forces one refinement round if anything is uncited. Video pending — ask me for the transcript and sample output.",
     agents: "Scout · Analyst · Writer",
     result: "13 sources, 8 facts (7 corroborated), every claim cited.",
     metrics: ["13 sources", "8 facts · 7 corroborated", "Every claim cited"],
@@ -154,8 +154,8 @@ window.MULTI_AGENT_PROJECTS = [
   },
   {
     title: "Lead-Gen Squad — find, enrich, draft",
-    date: "Dec 2026", badge: "MULTI-AGENT · DRAFTS ONLY",
-    poster: "assets/agents/leadgen-squad-poster.jpg",
+    date: "Dec 2026", badge: "MULTI-AGENT · DRAFTS ONLY · POSTER ONLY — VIDEO PENDING",
+    poster: "assets/agents/leadgen-squad-poster.webp",
     description: "Finder, Enricher and Outreach Drafter agents locate real businesses in a niche, pull contact details and pain points from their websites, and draft personalised outreach. Drafts only — nothing is ever sent automatically; a human sends, always.",
     agents: "Finder · Enricher · Outreach Drafter",
     result: "Personalised outreach drafts grounded in real business websites, ready for human review.",
@@ -174,7 +174,7 @@ window.MULTI_AGENT_PROJECTS = [
   grid.innerHTML = window.MULTI_AGENT_PROJECTS.map(function (p) {
     var media = p.video
       ? '<figure class="agent-media' + (p.vertical ? " vertical" : "") + '"><video controls preload="none" playsinline poster="' + esc(p.poster) + '" src="' + esc(p.video) + '"></video></figure>'
-      : '<figure class="agent-media"><img src="' + esc(p.poster) + '" alt="' + esc(p.title) + '" loading="lazy" /></figure>';
+      : '<figure class="agent-media"><img src="' + esc(p.poster) + '" alt="' + esc(p.title) + '" loading="lazy" decoding="async" /></figure>';
     return '<article class="proj">' + media +
       '<div class="proj-body">' +
       '<span class="live-badge"><i></i> ' + esc(p.badge) + " · " + esc(p.date) + "</span>" +
@@ -187,23 +187,40 @@ window.MULTI_AGENT_PROJECTS = [
       "</div></article>";
   }).join("");
   var count = document.getElementById("multiAgentCount");
-  if (count) count.textContent = window.MULTI_AGENT_PROJECTS.length + " multi-agent systems so far — new ones are added here as they are built, each with its video.";
+  if (count) count.textContent = window.MULTI_AGENT_PROJECTS.length + " multi-agent systems so far — new ones are added here as they are built, most with a demo video (poster-only ones are labelled).";
 })();
 
-/* Live search filter (added 20 Dec 2026) */
+/* Live search + category filter (redesigned 20 Dec 2026) */
 (function () {
   var input = document.getElementById("agentSearch");
   var grid = document.getElementById("multiAgentGrid");
   var count = document.getElementById("agentSearchCount");
+  var empty = document.getElementById("agentEmpty");
   if (!input || !grid) return;
+  var chipQ = "";
+  var chips = document.querySelectorAll(".chip[data-q]");
   function apply() {
-    var q = input.value.trim().toLowerCase(), shown = 0;
+    var q = input.value.trim().toLowerCase(), shown = 0, total = 0;
     grid.querySelectorAll("article").forEach(function (card) {
-      var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+      total++;
+      var text = card.textContent.toLowerCase();
+      var hit = (!q || text.indexOf(q) !== -1) && (!chipQ || text.indexOf(chipQ) !== -1);
       card.style.display = hit ? "" : "none";
       if (hit) shown++;
     });
-    if (count) count.textContent = q ? shown + " matching project" + (shown === 1 ? "" : "s") : "";
+    if (count) count.textContent = (q || chipQ)
+      ? "Showing " + shown + " of " + total + " projects"
+      : total + " projects — search or pick a category to filter";
+    if (empty) empty.classList.toggle("show", shown === 0);
   }
   input.addEventListener("input", apply);
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      chipQ = chip.getAttribute("data-q") || "";
+      apply();
+    });
+  });
+  apply();
 })();
