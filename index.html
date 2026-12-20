@@ -33,6 +33,7 @@
           <a href="#projects">Projects</a>
           <a class="nav-keep" href="agents.html">Multi-Agent AI</a>
           <a class="nav-keep" href="automation.html">Automation</a>
+          <a class="nav-keep" href="models.html">Models</a>
           <a href="#skills">Skills</a>
           <a href="#journey">Journey</a>
           <a href="#credentials">Credentials</a>
@@ -169,15 +170,16 @@
           <article class="proj rv rv-d2">
             <figure><img src="assets/img-3.webp" alt="Illustration of GuardX: CCTV feeds with AI person detection around a central shield" loading="lazy" decoding="async" /></figure>
             <div class="proj-body">
-              <span class="live-badge is-demo"><i></i> OPEN SOURCE · DEMO VIDEO · BACKEND OFFLINE</span>
+              <span class="live-badge is-live"><i></i> LIVE BROWSER DEMO · ONNX YOLO</span>
               <h3>GuardX</h3>
-              <p>An autonomous security agent that watches a camera, detects a person in a restricted zone, checks the site's own security policy, and writes a cited incident decision — my Hirable AI Bootcamp final project, where I led the AI and backend work. The hosted backend is currently offline, so watch the full recorded demo in the repo instead of a dead link.</p>
+              <p>An autonomous security agent that watches a camera, detects a person in a restricted zone, checks the site's own security policy, and writes a cited incident decision — my Hirable AI Bootcamp final project, where I led the AI and backend work. The live demo runs real YOLOv8n detection (int8 ONNX) entirely in your browser, with zone logic and policy RAG citations; severity scoring is a clearly labelled demo engine, and the full PostgreSQL/SSE backend is not part of this deployment.</p>
               <div class="metrics">
-                <span>YOLOv8n detection + tracking</span><span>Policy-grounded decisions</span><span>Team lead — AI/Backend</span>
+                <span>Live YOLOv8n ONNX detection</span><span>Zone logic + policy RAG citations</span><span>Team lead — AI/Backend</span>
               </div>
-              <div class="stack"><span>YOLOv8n</span><span>LangGraph</span><span>Policy RAG</span><span>FastAPI</span><span>PostgreSQL</span><span>n8n</span></div>
+              <div class="stack"><span>YOLOv8n (ONNX int8)</span><span>ONNX Runtime Web</span><span>Policy RAG</span><span>LangGraph</span><span>FastAPI</span><span>PostgreSQL</span></div>
               <div class="proj-links">
-                <a class="l-live" href="https://github.com/kifayat-irfan/guardx-ai-security-agent/blob/master/demo/GuardX-Final-Demo-V3.mp4" target="_blank" rel="noopener">Watch Demo ↗</a>
+                <a class="l-live" href="https://raw.githack.com/kifayat-irfan/guardx-ai-security-agent/guardx-pro-site/index.html" target="_blank" rel="noopener">Live Demo ↗</a>
+                <a class="l-code" href="https://github.com/kifayat-irfan/guardx-ai-security-agent/blob/master/demo/GuardX-Final-Demo-V3.mp4" target="_blank" rel="noopener">Demo Video</a>
                 <a class="l-code" href="https://github.com/kifayat-irfan/guardx-ai-security-agent" target="_blank" rel="noopener">Source Code</a>
               </div>
             </div>
@@ -238,11 +240,19 @@
             </div>
           </a>
           <a class="folder-card rv rv-d1" href="automation.html">
-            <figure><img src="assets/automation/n8n-workflow-01-thumbnail-landscape-1280x720.webp" alt="AI Automation Workflows" loading="lazy" decoding="async" /><span class="folder-tab">📁 FOLDER</span></figure>
+            <figure><img src="assets/automation/n8n-workflow-01-poster.webp" alt="AI Automation Workflows" loading="lazy" decoding="async" /><span class="folder-tab">📁 FOLDER</span></figure>
             <div class="folder-body">
               <h3>AI Automation Workflows</h3>
-              <p>n8n automations that run themselves — lead capture, uptime monitoring and daily digests — each with its demo video and the workflow JSON to inspect.</p>
+              <p>n8n automations that run themselves — lead capture, uptime monitoring, jobs digests, invoice validation, ticket triage and content repurposing — each with its demo video and the workflow JSON to inspect.</p>
               <div class="folder-meta"><span class="folder-count" data-automation-count>Workflows inside</span><span class="folder-open">Open folder <span class="arr" aria-hidden="true">→</span></span></div>
+            </div>
+          </a>
+          <a class="folder-card rv rv-d2" href="models.html">
+            <figure><img src="assets/img-1.webp" alt="Models Deployed in Production" loading="lazy" decoding="async" /><span class="folder-tab">📁 FOLDER</span></figure>
+            <div class="folder-body">
+              <h3>Models Deployed in Production</h3>
+              <p>AI models actually deployed and openable right now — browser ONNX inference, Vercel static and serverless — each with its live link and deployment method stated honestly.</p>
+              <div class="folder-meta"><span class="folder-count">5 models inside</span><span class="folder-open">Open folder <span class="arr" aria-hidden="true">→</span></span></div>
             </div>
           </a>
         </div>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="AI models deployed in production by Kifayat Irfan — browser ONNX inference, Vercel static and serverless deployments, each with its live link and deployment method." />
+    <link rel="icon" href="assets/profile.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Models Deployed in Production — Kifayat Irfan" />
+    <meta property="og:description" content="Deployed AI models by Kifayat Irfan — MedVision AI and GuardX running ONNX in the browser, VectorMind, SliceHouse and Voice Agent Pro live on Vercel." />
+    <meta property="og:url" content="https://kifayat-portfolio-kifayat-irfan-s-projects.vercel.app/models" />
+    <meta property="og:image" content="https://kifayat-portfolio-kifayat-irfan-s-projects.vercel.app/assets/profile.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d1713" />
+    <link rel="canonical" href="https://kifayat-portfolio-kifayat-irfan-s-projects.vercel.app/models" />
+
+    <title>Models Deployed in Production — Kifayat Irfan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav><div class="wrap nav-in">
+      <a class="brand" href="index.html">Kifayat<span>.</span></a>
+      <div class="nav-links">
+        <a href="index.html">← Home</a>
+        <a class="nav-keep" href="agents.html">Multi-Agent AI</a>
+        <a class="nav-keep" href="automation.html">Automation</a>
+        <a class="nav-keep" href="models.html">Models</a>
+        <a class="nav-cta" href="index.html#contact">Contact</a>
+      </div>
+    </div></nav>
+    <header class="page-hero"><div class="wrap">
+      <a class="back-link" href="index.html">← Back to homepage</a>
+      <div class="kicker">📁 Folder · Models Deployed in Production</div>
+      <h1>Models you can open right now</h1>
+      <p>Every model in this folder is actually deployed — click through and use it. Each card states its deployment method honestly: browser-side ONNX inference where the model runs on your own device, Vercel static where the engine runs in the page, and Vercel serverless where a backend function answers.</p>
+      <p class="mono hero-count">5 deployed models — each with its live link and deployment method.</p>
+    </div></header>
+    <main id="main"><section><div class="wrap">
+      <div class="proj-grid">
+
+        <article class="proj">
+          <figure><img src="assets/img-1.webp" alt="Illustration of MedVision AI: chest X-ray and brain MRI scans analysed by a neural network" loading="lazy" decoding="async" /></figure>
+          <div class="proj-body">
+            <span class="live-badge is-live"><i></i> LIVE · BROWSER ONNX</span>
+            <h3>MedVision AI</h3>
+            <p>Four trained CNN models (chest X-ray, brain MRI, skin, breast ultrasound) deployed as int8-quantized ONNX running entirely in your browser — your scan never leaves your device. Saliency heatmaps show where each model looked, with a downloadable report. Educational demo — not a medical device.</p>
+            <div class="metrics"><span>Deployment: browser ONNX (int8)</span><span>4 models, lazy-loaded</span><span>Image never leaves device</span></div>
+            <div class="stack"><span>ONNX Runtime Web</span><span>int8 quantization</span><span>DenseNet121</span><span>MobileNetV3</span><span>ConvNeXt</span><span>EfficientNet</span></div>
+            <div class="proj-links">
+              <a class="l-live" href="https://medvision-ai-tau.vercel.app" target="_blank" rel="noopener">Open Live Model ↗</a>
+              <a class="l-code" href="https://github.com/kifayat-irfan/MedVision-AI" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <figure><img src="assets/img-3.webp" alt="Illustration of GuardX: CCTV feeds with AI person detection around a central shield" loading="lazy" decoding="async" /></figure>
+          <div class="proj-body">
+            <span class="live-badge is-live"><i></i> LIVE · BROWSER ONNX</span>
+            <h3>GuardX</h3>
+            <p>An autonomous security agent demo running live in your browser: real YOLOv8n detection (int8 ONNX) with restricted-zone logic, and policy RAG that cites the site's own security policy in every incident decision. Severity scoring in the demo is a clearly labelled demo engine; the full PostgreSQL/SSE backend from the original build is not part of this deployment.</p>
+            <div class="metrics"><span>Deployment: browser ONNX (YOLOv8n int8)</span><span>Zone engine + policy RAG citations</span><span>Severity = labelled demo engine</span></div>
+            <div class="stack"><span>YOLOv8n</span><span>ONNX Runtime Web</span><span>Zone logic</span><span>Policy RAG</span><span>LangGraph (original build)</span></div>
+            <div class="proj-links">
+              <a class="l-live" href="https://raw.githack.com/kifayat-irfan/guardx-ai-security-agent/guardx-pro-site/index.html" target="_blank" rel="noopener">Open Live Demo ↗</a>
+              <a class="l-code" href="https://github.com/kifayat-irfan/guardx-ai-security-agent" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <figure><img src="assets/img-2.webp" alt="Illustration of VectorMind: documents flowing into a chat interface backed by a vector database" loading="lazy" decoding="async" /></figure>
+          <div class="proj-body">
+            <span class="live-badge is-live"><i></i> LIVE · VERCEL STATIC</span>
+            <h3>VectorMind</h3>
+            <p>RAG over private document collections with per-client isolation. The deployed demo runs retrieval entirely in your browser over three isolated workspaces (FastAPI, Vue.js, Vite docs) and answers extractively with page-accurate citations — no LLM answer generation is claimed for this deployment.</p>
+            <div class="metrics"><span>Deployment: Vercel static</span><span>Browser retrieval + citations</span><span>3 isolated workspaces</span></div>
+            <div class="stack"><span>RAG</span><span>BM25 + TF-IDF</span><span>Per-client isolation</span><span>Page citations</span></div>
+            <div class="proj-links">
+              <a class="l-live" href="https://vectormind-lemon.vercel.app" target="_blank" rel="noopener">Open Live Demo ↗</a>
+              <a class="l-code" href="https://github.com/kifayat-irfan/VectorMind" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <figure><img src="assets/slicehouse.webp" alt="Illustration of the WhatsApp Shop Assistant: a phone showing a chat conversation, with a pizza, a confirmed-order checkmark, a shopping bag and a voice-message microphone" loading="lazy" decoding="async" /></figure>
+          <div class="proj-body">
+            <span class="live-badge is-live"><i></i> LIVE · VERCEL STATIC</span>
+            <h3>SliceHouse — WhatsApp Shop Assistant</h3>
+            <p>An AI shop assistant for SliceHouse Pizza, a fictional demo shop: menu questions, text and voice ordering, confirm-before-placing, and totals computed in code so prices are never invented. Deployed as a static site with a clearly labelled in-browser demo engine.</p>
+            <div class="metrics"><span>Deployment: Vercel static</span><span>Labelled demo engine</span><span>Deterministic totals</span></div>
+            <div class="stack"><span>Deterministic order engine</span><span>Voice replies</span><span>WhatsApp-style chat</span></div>
+            <div class="proj-links">
+              <a class="l-live" href="https://slicehouse-ten.vercel.app" target="_blank" rel="noopener">Open Live Demo ↗</a>
+              <a class="l-code" href="https://github.com/kifayat-irfan/whatsapp-shop-assistant" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <figure><img src="assets/voice-agent-pro.svg" alt="Voice Agent Pro — talk to the AI voice agent by voice or text" loading="lazy" decoding="async" /></figure>
+          <div class="proj-body">
+            <span class="live-badge is-live"><i></i> LIVE · VERCEL SERVERLESS</span>
+            <h3>Voice Agent Pro</h3>
+            <p>A voice agent you can talk to by voice or text: it greets you first with AI disclosure (it never claims to be human), answers from its knowledge base, captures leads and books discovery meetings with real tools, refusing duplicate or taken slots. The brain runs in Vercel serverless functions; demo state is session-only and resets on refresh.</p>
+            <div class="metrics"><span>Deployment: Vercel serverless</span><span>Voice + text conversation</span><span>AI disclosure always on</span></div>
+            <div class="stack"><span>SenseNova tool calling</span><span>Gemini voice</span><span>Serverless functions</span><span>Vanilla JS</span></div>
+            <div class="proj-links">
+              <a class="l-live" href="https://voice-agent-pro-kifayat-irfan-s-projects.vercel.app" target="_blank" rel="noopener">Talk to it live ↗</a>
+              <a class="l-code" href="https://github.com/kifayat-irfan/voice-agent-pro" target="_blank" rel="noopener">Source Code</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="agent-cta"><a class="btn btn-amber" href="index.html#contact">Want a model deployed like this? DM me →</a></div>
+      <p class="back-row"><a class="back-link" href="index.html">← Back to homepage</a></p>
+    </div></section></main>
+    <footer><div class="wrap foot-in">
+      <span>© 2026 Kifayat Irfan — AI Engineer</span>
+      <span><a href="index.html">Home</a> · <a href="agents.html">Multi-Agent AI</a> · <a href="automation.html">Automation</a> · <a href="models.html">Models</a></span>
+    </div></footer>
+  </body>
+</html>

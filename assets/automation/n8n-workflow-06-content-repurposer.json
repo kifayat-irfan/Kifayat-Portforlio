@@ -1,0 +1,154 @@
+{
+  "name": "06 - Content Repurposer (1 Article to LinkedIn + X + TikTok)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 06 Content Repurposer\nManual/scheduled trigger with one article -> Gemini rewrites it as a LinkedIn post, an X thread and a TikTok hook+script -> drafts saved to the sheet for approval. Nothing auto-posts.\nSetup: HTTP Header Auth credential x-goog-api-key (free Gemini key); replace Sheet ID.",
+        "height": 220,
+        "width": 460
+      },
+      "id": "ededcf90-1de6-4edb-a3f9-4930d9a6b72e",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        -260
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "aba870e5-60c3-44e1-8753-ee8b8ba57935",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Paste or fetch your article here (RSS/HTTP node can feed this in production).\nreturn [{json:{article:'PASTE_ARTICLE_TEXT_HERE'}}];"
+      },
+      "id": "e75e4ace-b109-41e3-a2b1-86693babcf97",
+      "name": "Article Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text: 'Repurpose this article. Strict JSON only: {\"linkedin_post\":\"max 90 words, hook first line, ends with a question\",\"x_thread\":[\"hook\",\"point\",\"takeaway\"],\"tiktok_hook\":\"one spoken hook under 15 words\",\"tiktok_script\":\"3 short spoken lines\"}\\n\\n' + $json.article}]}]}) }}",
+        "options": {}
+      },
+      "id": "49c8b51c-1119-496a-9957-e54a0602fa07",
+      "name": "Gemini Repurpose x3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const t=$input.first().json.candidates[0].content.parts[0].text;\nconst d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));\nreturn [{json:{...d,x_thread:d.x_thread.join('\\n'),status:'draft - awaiting approval',created_at:new Date().toISOString()}}];"
+      },
+      "id": "39d83805-b101-4016-a908-7a335fe4db7c",
+      "name": "Parse Drafts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "3e177b6c-eada-4c9f-8869-845c2ccc50b6",
+      "name": "Save Drafts for Approval",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1020,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Article Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Article Input": {
+      "main": [
+        [
+          {
+            "node": "Gemini Repurpose x3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Repurpose x3": {
+      "main": [
+        [
+          {
+            "node": "Parse Drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Drafts": {
+      "main": [
+        [
+          {
+            "node": "Save Drafts for Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

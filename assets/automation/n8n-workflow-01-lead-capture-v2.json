@@ -1,0 +1,314 @@
+{
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Validate & normalize lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & normalize lead": {
+      "main": [
+        [
+          {
+            "node": "Gemini: triage lead (free API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: triage lead (free API)": {
+      "main": [
+        [
+          {
+            "node": "Parse AI triage + build alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI triage + build alert": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Telegram alert": {
+      "main": [
+        [
+          {
+            "node": "Build CSV row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build CSV row": {
+      "main": [
+        [
+          {
+            "node": "Save lead to CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save lead to CSV": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets (pending credential)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "name": "01 - Lead Capture: Website Form to AI Triage + Telegram + Sheet (v2 refined)",
+  "nodes": [
+    {
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "On form submission",
+      "parameters": {
+        "formDescription": "Fill in your details and we'll get back to you fast.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Your name",
+              "fieldName": "name",
+              "fieldType": "text",
+              "placeholder": "e.g. Ahmed Khan",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Phone / WhatsApp",
+              "fieldName": "phone",
+              "fieldType": "text",
+              "placeholder": "e.g. +92 300 1234567",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Your message",
+              "fieldName": "message",
+              "fieldType": "textarea",
+              "placeholder": "e.g. I need a website for my shop",
+              "requiredField": true
+            }
+          ]
+        },
+        "formTitle": "New Lead — Contact Form",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Send",
+          "path": "new-lead",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Thanks! Your message is received — we'll reply soon.",
+              "respondWith": "text"
+            }
+          }
+        },
+        "responseMode": "onReceived"
+      },
+      "position": [
+        -700,
+        300
+      ],
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "webhookId": "new-lead-form-01"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Clean the raw form fields, normalize the phone, reject empty/spammy submits.\nconst j = $input.first().json;\nconst name = String(j.name || '').trim().replace(/\\s+/g, ' ');\nlet phone = String(j.phone || '').replace(/[^+\\d]/g, '');\nif (phone.startsWith('0')) phone = '+92' + phone.slice(1);      // local PK format -> international\nif (phone && !phone.startsWith('+')) phone = '+' + phone;\nconst message = String(j.message || '').trim();\nif (!name || phone.replace(/\\D/g,'').length < 10 || message.length < 3) {\n  throw new Error('Invalid lead rejected: name/phone/message incomplete.');\n}\nif (/https?:\\/\\//i.test(message) && message.length < 40) {\n  throw new Error('Possible spam lead rejected (link-only message).');\n}\nreturn [{ json: { name, phone, message, submittedAt: new Date().toISOString() } }];"
+      },
+      "name": "Validate & normalize lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `You triage sales leads for a small business. Lead message: \\\"${$json.message}\\\" Reply with ONLY compact JSON: {\\\"intent\\\":\\\"short label of what they want\\\",\\\"urgency\\\":\\\"high|medium|low\\\",\\\"draftReply\\\":\\\"one polite first reply sentence, max 25 words\\\"}` }] }], generationConfig: { temperature: 0.2 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Gemini: triage lead (free API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -220,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": null,
+          "name": "Gemini API key (x-goog-api-key) — free from Google AI Studio"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pull Gemini's JSON out of the response; fall back safely if parsing fails.\nconst lead = $('Validate & normalize lead').first().json;\nlet ai = { intent: 'general enquiry', urgency: 'medium', draftReply: '' };\ntry {\n  const text = $input.first().json.candidates[0].content.parts.map(p => p.text || '').join('');\n  const m = text.match(/\\{[\\s\\S]*\\}/);\n  if (m) ai = { ...ai, ...JSON.parse(m[0]) };\n} catch (e) { /* keep fallback triage */ }\nconst alert = `\\u{1F195} New lead from website form\\n\\n\\u{1F464} ${lead.name}\\n\\u{1F4DE} ${lead.phone}\\n\\u{1F4AC} ${lead.message}\\n\\n\\u{1F3AF} Intent: ${ai.intent}  |  Urgency: ${ai.urgency}` +\n  (ai.draftReply ? `\\n\\u{270D}\\u{FE0F} Draft reply: ${ai.draftReply}` : '') +\n  `\\n\\n\\u{1F550} ${lead.submittedAt}`;\nreturn [{ json: { ...lead, ...ai, alert } }];"
+      },
+      "name": "Parse AI triage + build alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        20,
+        300
+      ]
+    },
+    {
+      "credentials": {
+        "telegramApi": {
+          "id": "TTuxgsKKMwIM0Y8y",
+          "name": "Telegram - Kifayat AI Agent Bot"
+        }
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Send Telegram alert",
+      "parameters": {
+        "chatId": "7897490280",
+        "operation": "sendMessage",
+        "resource": "message",
+        "text": "={{ $json.alert }}"
+      },
+      "position": [
+        260,
+        300
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Build CSV row",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst esc = (v) => '\"' + String(v ?? '').replace(/\"/g, '\"\"') + '\"';\nconst line = [item.submittedAt, esc(item.name), esc(item.phone), esc(item.message), esc(item.intent), esc(item.urgency)].join(',') + '\\n';\nreturn [{ json: item, binary: { data: { data: Buffer.from(line).toString('base64'), mimeType: 'text/csv', fileName: 'leads.csv' } } }];",
+        "mode": "runOnceForAllItems"
+      },
+      "position": [
+        500,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Save lead to CSV",
+      "parameters": {
+        "dataPropertyName": "data",
+        "fileName": "/home/hatch/workspace/goals/n8n-daily-workflows-linkedin-posts/files/leads.csv",
+        "operation": "write",
+        "options": {
+          "append": true
+        }
+      },
+      "position": [
+        740,
+        300
+      ],
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1
+    },
+    {
+      "disabled": true,
+      "id": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Google Sheets (pending credential)",
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "name",
+            "phone",
+            "message",
+            "submittedAt"
+          ],
+          "value": null
+        },
+        "documentId": {
+          "mode": "url",
+          "value": ""
+        },
+        "operation": "append",
+        "options": {},
+        "resource": "sheet",
+        "sheetName": {
+          "mode": "list",
+          "value": "Leads"
+        }
+      },
+      "position": [
+        980,
+        300
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7
+    },
+    {
+      "id": "a1b2c3d4-0006-4000-8000-000000000006",
+      "name": "Sticky Note — Sheets pending",
+      "parameters": {
+        "color": 4,
+        "content": "## Google Sheets — PENDING\nConnect a Google account (OAuth2) to enable this node, then it appends the same lead to the Google Sheet.\n\nUntil then the CSV log (Save lead to CSV) is the working store — every lead is saved there.",
+        "height": 200,
+        "width": 320
+      },
+      "position": [
+        1120,
+        240
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## v2 refined — what changed\n- **Validate & normalize**: trims fields, phone -> +92 format, rejects incomplete/link-only spam leads.\n- **Gemini AI triage (free API)**: tags intent + urgency and drafts the first reply. Free key from Google AI Studio; add it as an **Header Auth** credential named `x-goog-api-key`.\n- Telegram alert now carries intent, urgency and the draft reply.\n- CSV log row now includes intent + urgency.\n\nGoogle Sheets node still needs a Google OAuth credential to enable; until then the CSV log is the working store.",
+        "height": 300,
+        "width": 760,
+        "color": 4
+      },
+      "name": "Sticky Note — v2 setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -700,
+        40
+      ]
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true,
+    "timezone": "Asia/Karachi"
+  }
+}

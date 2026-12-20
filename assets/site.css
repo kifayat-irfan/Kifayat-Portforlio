@@ -184,7 +184,7 @@ section.alt{background:var(--bg-soft)}
 .agent-cta{margin-top:40px;text-align:center}
 
 /* ---------- folder cards ---------- */
-.folder-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 @media (max-width:800px){.folder-grid{grid-template-columns:1fr}}
 .folder-card{position:relative;display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
 .folder-card:hover{transform:translateY(-6px);border-color:var(--amber-bright);box-shadow:var(--shadow-lg)}

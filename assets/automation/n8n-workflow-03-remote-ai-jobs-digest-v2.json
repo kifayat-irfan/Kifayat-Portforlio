@@ -1,0 +1,444 @@
+{
+  "name": "03 - Remote AI Jobs Digest (v2 refined)",
+  "description": null,
+  "active": true,
+  "activeVersionId": "e4519e88-0657-4739-be48-e3b08b552de2",
+  "createdAt": "2026-11-21T08:33:11.572Z",
+  "updatedAt": "2026-11-21T09:16:17.321Z",
+  "isArchived": false,
+  "versionId": "e4519e88-0657-4739-be48-e3b08b552de2",
+  "versionCounter": 5,
+  "sourceWorkflowId": null,
+  "triggerCount": 1,
+  "nodes": [
+    {
+      "id": "b3c4d5e6-0001-4000-8000-000000000001",
+      "name": "Daily 08:00 PKT",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -900,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        },
+        "timezone": "Asia/Karachi"
+      }
+    },
+    {
+      "id": "b3c4d5e6-0002-4000-8000-000000000002",
+      "name": "Fetch Remotive jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -660,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://remotive.com/api/remote-jobs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://remoteok.com/api",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "name": "Fetch Remote OK jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -420,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// v2: two free no-key sources (Remotive + Remote OK), merged and deduped.\nconst keywords = ['ai','machine learning','ml','llm','automation','n8n','langchain','rag','python','data scientist','computer vision','nlp'];\nconst remotive = ($('Fetch Remotive jobs').first().json.jobs || []).map(j => ({\n  title: j.title || '', company: j.company_name || '', url: j.url || '',\n  tags: Array.isArray(j.tags) ? j.tags.join(' ') : (j.tags || ''), source: 'Remotive' }));\nconst remoteokRaw = $('Fetch Remote OK jobs').all().map(i => i.json);\nconst remoteokList = (remoteokRaw.length === 1 && Array.isArray(remoteokRaw[0].data)) ? remoteokRaw[0].data : remoteokRaw;\nconst remoteok = remoteokList.filter(j => j && j.position).map(j => ({\n  title: j.position || '', company: j.company || '', url: j.url || '',\n  tags: Array.isArray(j.tags) ? j.tags.join(' ') : (j.tags || ''), source: 'Remote OK' }));\nconst seen = new Set(); const jobs = [];\nfor (const j of [...remotive, ...remoteok]) {\n  const key = (j.title + '|' + j.company).toLowerCase().replace(/[^a-z0-9|]/g, '');\n  if (!j.title || !j.url || seen.has(key)) continue;\n  seen.add(key); jobs.push(j);\n}\nconst matches = jobs.filter(j => {\n  const hay = (j.title + ' ' + j.tags).toLowerCase();\n  return keywords.some(k => k.length <= 3\n    ? new RegExp('\\\\b' + k.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '\\\\b').test(hay)\n    : hay.includes(k));\n}).slice(0, 12);\nreturn [{ json: { totalFetched: jobs.length, matches } }];"
+      },
+      "name": "Merge, dedupe & filter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -180,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ contents: [{ parts: [{ text: `Rank these remote jobs for an AI/automation engineer skilled in Python, n8n, LLM agents, RAG and APIs. Jobs JSON: ${JSON.stringify($json.matches.map((j,i)=>({i,title:j.title,company:j.company})))} Reply with ONLY a JSON array of the best 5: [{\\\"i\\\":index,\\\"why\\\":\\\"one short fit reason\\\"}]` }] }], generationConfig: { temperature: 0.2 } }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "name": "Gemini: rank jobs (free API)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        60,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": null,
+          "name": "Gemini API key (x-goog-api-key) — free from Google AI Studio"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse Gemini's ranking; fall back to keyword order if anything fails.\nconst { totalFetched, matches } = $('Merge, dedupe & filter').first().json;\nlet ranked = matches.slice(0, 5).map(j => ({ ...j, why: '' }));\ntry {\n  const text = $input.first().json.candidates[0].content.parts.map(p => p.text || '').join('');\n  const arr = JSON.parse(text.match(/\\[[\\s\\S]*\\]/)[0]);\n  const picked = arr.filter(r => matches[r.i]).map(r => ({ ...matches[r.i], why: String(r.why || '') }));\n  if (picked.length) ranked = picked.slice(0, 5);\n} catch (e) { /* keep fallback ranking */ }\nconst dateStr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: '2-digit', month: 'short', year: 'numeric' }).format(new Date());\nlet msg = '\\u{1F916} Remote AI Jobs \\u2014 ' + dateStr + `\\n(${matches.length} matches from ${totalFetched} fetched, AI-ranked top ${ranked.length})\\n\\n`;\nif (!ranked.length) msg += 'No matching AI/automation roles found today.\\n';\nranked.forEach((j, i) => { msg += `${i + 1}. ${j.title} \\u2014 ${j.company} (${j.source})\\n` + (j.why ? `   ${j.why}\\n` : '') + `   ${j.url}\\n\\n`; });\nmsg += 'Sources: Remotive + Remote OK. Filtered & ranked for AI/automation roles.';\nreturn [{ json: { message: msg, count: ranked.length, jobs: ranked } }];"
+      },
+      "name": "Build digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        300,
+        300
+      ]
+    },
+    {
+      "id": "b3c4d5e6-0004-4000-8000-000000000004",
+      "name": "Send jobs digest",
+      "webhookId": "13527efa-e737-492b-8108-689ce41ea378",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        540,
+        300
+      ],
+      "parameters": {
+        "chatId": "7897490280",
+        "operation": "sendMessage",
+        "resource": "message",
+        "text": "={{ $json.message }}"
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "TTuxgsKKMwIM0Y8y",
+          "name": "Telegram - Kifayat AI Agent Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## v2 refined — what changed\n- **Two free sources, no API key**: Remotive + Remote OK (both verified live 20 Dec 2026), merged with duplicate removal. Remote OK is credited in the digest per its API terms.\n- Keyword filter kept (whole-word match for short keywords), pool widened to 12.\n- **Gemini AI ranking (free API)**: picks the best 5 for an AI/automation profile and writes a one-line fit reason for each. Free key from Google AI Studio; Header Auth credential named `x-goog-api-key`. Falls back to keyword order if AI fails.\n- Digest now shows match counts and each job's source.",
+        "height": 300,
+        "width": 820,
+        "color": 4
+      },
+      "name": "Sticky Note — v2 setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -900,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Daily 08:00 PKT": {
+      "main": [
+        [
+          {
+            "node": "Fetch Remotive jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Remotive jobs": {
+      "main": [
+        [
+          {
+            "node": "Fetch Remote OK jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Remote OK jobs": {
+      "main": [
+        [
+          {
+            "node": "Merge, dedupe & filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge, dedupe & filter": {
+      "main": [
+        [
+          {
+            "node": "Gemini: rank jobs (free API)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini: rank jobs (free API)": {
+      "main": [
+        [
+          {
+            "node": "Build digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build digest": {
+      "main": [
+        [
+          {
+            "node": "Send jobs digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "saveExecutionProgress": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timezone": "Asia/Karachi"
+  },
+  "staticData": {
+    "node:Daily 08:00 PKT": {
+      "recurrenceRules": [
+        null
+      ],
+      "recurrenceRuleSignatures": [
+        null
+      ]
+    }
+  },
+  "pinData": null,
+  "meta": null,
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "xZIkG9Uzl7pwfrAA",
+      "projectId": "25FBR5zVzzB5TXuW",
+      "project": {
+        "id": "25FBR5zVzzB5TXuW",
+        "name": "Kifayat Irfan <kifayatirfan875@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "be77369c-d8c1-4b46-8d00-ddc68dbde190",
+        "createdAt": "2026-11-21T03:52:50.837Z",
+        "updatedAt": "2026-11-21T03:55:15.903Z"
+      },
+      "createdAt": "2026-11-21T08:33:11.581Z",
+      "updatedAt": "2026-11-21T08:33:11.581Z"
+    }
+  ],
+  "activeVersion": {
+    "versionId": "e4519e88-0657-4739-be48-e3b08b552de2",
+    "workflowId": "xZIkG9Uzl7pwfrAA",
+    "nodes": [
+      {
+        "id": "b3c4d5e6-0001-4000-8000-000000000001",
+        "name": "Daily 08:00 PKT",
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.2,
+        "position": [
+          0,
+          0
+        ],
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "cronExpression",
+                "expression": "0 8 * * *"
+              }
+            ]
+          },
+          "timezone": "Asia/Karachi"
+        }
+      },
+      {
+        "id": "b3c4d5e6-0002-4000-8000-000000000002",
+        "name": "Fetch Remotive jobs",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "position": [
+          240,
+          0
+        ],
+        "parameters": {
+          "method": "GET",
+          "url": "https://remotive.com/api/remote-jobs",
+          "sendHeaders": true,
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "User-Agent",
+                "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+              }
+            ]
+          },
+          "options": {
+            "timeout": 20000
+          }
+        }
+      },
+      {
+        "id": "b3c4d5e6-0003-4000-8000-000000000003",
+        "name": "Filter AI jobs & build digest",
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          480,
+          0
+        ],
+        "parameters": {
+          "mode": "runOnceForAllItems",
+          "jsCode": "const keywords = ['ai','machine learning','ml','llm','automation','n8n','langchain','rag','python','data scientist','computer vision','nlp'];\nlet raw = $input.all().map(i => i.json);\nlet jobs = [];\nif (raw.length === 1 && Array.isArray(raw[0].data)) jobs = raw[0].data; // ArbeitNow: { data: [...] }\nelse if (raw.length === 1 && Array.isArray(raw[0].jobs)) jobs = raw[0].jobs; // Remotive: { jobs: [...] }\nelse jobs = raw; // RemoteOK: array of jobs\njobs = jobs.map(j => ({\n  title: j.title || j.position || '',\n  company: j.company_name || j.company || '',\n  url: j.url || '',\n  tags: Array.isArray(j.tags) ? j.tags.join(' ') : (j.tags || ''),\n})).filter(j => j.title && j.url);\nconst matches = jobs.filter(j => {\n  const hay = (j.title + ' ' + j.tags).toLowerCase();\n  return keywords.some(k => {\n    if (k.length <= 3) return new RegExp('\\\\b' + k.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '\\\\b').test(hay);\n    return hay.includes(k);\n  });\n}).slice(0, 8);\nconst dateStr = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: '2-digit', month: 'short', year: 'numeric' }).format(new Date());\nlet msg = '\\uD83E\\uDD16 Remote AI Jobs \\u2014 ' + dateStr + '\\n\\n';\nif (matches.length === 0) {\n  msg += 'No matching AI/automation roles found today.\\n';\n} else {\n  matches.forEach((j, i) => { msg += (i + 1) + '. ' + j.title + ' \\u2014 ' + j.company + '\\n' + j.url + '\\n\\n'; });\n}\nmsg += 'Filtered for AI/automation roles. Reply if you want details on any role.';\nreturn [{ json: { message: msg, count: matches.length, jobs: matches.map(j => ({ title: j.title, company: j.company, url: j.url })) } }];"
+        }
+      },
+      {
+        "id": "b3c4d5e6-0004-4000-8000-000000000004",
+        "name": "Send jobs digest",
+        "webhookId": "13527efa-e737-492b-8108-689ce41ea378",
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          720,
+          0
+        ],
+        "parameters": {
+          "chatId": "7897490280",
+          "operation": "sendMessage",
+          "resource": "message",
+          "text": "={{ $json.message }}"
+        },
+        "credentials": {
+          "telegramApi": {
+            "id": "TTuxgsKKMwIM0Y8y",
+            "name": "Telegram - Kifayat AI Agent Bot"
+          }
+        }
+      },
+      {
+        "id": "b3c4d5e6-0005-4000-8000-000000000005",
+        "name": "Sticky Note — Schedule",
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1,
+        "position": [
+          0,
+          240
+        ],
+        "parameters": {
+          "color": 4,
+          "content": "## Schedule: daily 08:00 PKT\nCron `0 8 * * *` with timezone Asia/Karachi on the Schedule Trigger = 08:00 PKT every day (03:00 UTC).\n\n## Sources (tested 21 Nov 2026)\n- RemoteOK (https://remoteok.com/api): BLOCKED — 403 via egress proxy; request hangs in n8n without proxy.\n- ArbeitNow (https://www.arbeitnow.com/api/job-board-api): UNREACHABLE from n8n — hangs without proxy; ECONNRESET with proxy (both egress identities).\n- Remotive (https://remotive.com/api/remote-jobs): WORKS from n8n via explicit egress proxy (verified live test 21 Nov). Shipped config uses ArbeitNow without proxy pending an egress fix; switch the HTTP node URL to Remotive + set the proxy to go live now.\n- The Code node accepts all three shapes: RemoteOK array, ArbeitNow {data:[...]}, Remotive {jobs:[...]}.",
+          "height": 240,
+          "width": 460
+        }
+      }
+    ],
+    "connections": {
+      "Daily 08:00 PKT": {
+        "main": [
+          [
+            {
+              "node": "Fetch Remotive jobs",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Filter AI jobs & build digest": {
+        "main": [
+          [
+            {
+              "node": "Send jobs digest",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fetch Remotive jobs": {
+        "main": [
+          [
+            {
+              "node": "Filter AI jobs & build digest",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "nodeGroups": [],
+    "authors": "Kifayat Irfan",
+    "name": null,
+    "description": null,
+    "autosaved": false,
+    "createdAt": "2026-11-21T09:16:17.323Z",
+    "updatedAt": "2026-11-21T09:16:17.323Z",
+    "workflowPublishHistory": [
+      {
+        "id": 17,
+        "workflowId": "xZIkG9Uzl7pwfrAA",
+        "versionId": "e4519e88-0657-4739-be48-e3b08b552de2",
+        "event": "activated",
+        "userId": "be77369c-d8c1-4b46-8d00-ddc68dbde190",
+        "createdAt": "2026-11-21T09:16:22.586Z"
+      }
+    ]
+  },
+  "parentFolder": null
+}

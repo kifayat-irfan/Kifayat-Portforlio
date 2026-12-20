@@ -1,0 +1,196 @@
+{
+  "name": "04 - Invoice-to-Sheet (Gemini Extract + Total Validation)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 04 Invoice-to-Sheet\nWebhook receives invoice text -> Gemini (free AI Studio API) extracts fields -> code validates totals -> clean invoices go to the sheet, mismatches are flagged on Telegram BEFORE payment.\nSetup: add an HTTP Header Auth credential named x-goog-api-key with your free Gemini key; set TELEGRAM_CHAT_ID; replace the Sheet ID.",
+        "height": 220,
+        "width": 460
+      },
+      "id": "6582538b-5775-4194-ad7f-f9b8b42faead",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "invoice-in",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "2bb89436-11ff-46cc-a934-46aae836a741",
+      "name": "Invoice Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text: 'Extract this invoice as strict JSON only: {\"invoice_no\":str,\"vendor\":str,\"date\":str,\"due\":str,\"items\":[{\"name\":str,\"qty\":number,\"unit_price\":number,\"line_total\":number}],\"subtotal\":number,\"tax\":number,\"total\":number}\\n\\n' + $json.body.invoice_text}]}]}) }}",
+        "options": {}
+      },
+      "id": "5d929ece-21f2-4717-8b84-feb0d89edcc2",
+      "name": "Gemini Extract Invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const t=$input.first().json.candidates[0].content.parts[0].text;\nconst d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));\nconst itemsSum=+d.items.reduce((s,i)=>s+i.line_total,0).toFixed(2);\nconst expected=+(d.subtotal+d.tax).toFixed(2);\nconst valid=Math.abs(itemsSum-d.subtotal)<0.01&&Math.abs(expected-d.total)<0.01;\nreturn [{json:{...d,items_sum:itemsSum,expected_total:expected,valid,off_by:+Math.abs(expected-d.total).toFixed(2)}}];"
+      },
+      "id": "7a437459-3154-4ff3-bb3b-53d84faffb8a",
+      "name": "Parse + Validate Totals",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "edd11d0d-c29b-4a0a-b46e-47ff29162037",
+      "name": "Totals Match?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "491021a5-44a3-40b9-b6f8-720768a866c9",
+      "name": "Append to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=\u26a0\ufe0f Invoice {{ $json.invoice_no }} from {{ $json.vendor }} HELD: total ${{ $json.total }} but subtotal+tax = ${{ $json.expected_total }} (off by ${{ $json.off_by }}). Not filed for payment.",
+        "additionalFields": {}
+      },
+      "id": "0abc9c93-1990-4056-b528-21c90a69b430",
+      "name": "Flag Mismatch",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        140
+      ]
+    }
+  ],
+  "connections": {
+    "Invoice Webhook": {
+      "main": [
+        [
+          {
+            "node": "Gemini Extract Invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Extract Invoice": {
+      "main": [
+        [
+          {
+            "node": "Parse + Validate Totals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse + Validate Totals": {
+      "main": [
+        [
+          {
+            "node": "Totals Match?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Totals Match?": {
+      "main": [
+        [
+          {
+            "node": "Append to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Mismatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

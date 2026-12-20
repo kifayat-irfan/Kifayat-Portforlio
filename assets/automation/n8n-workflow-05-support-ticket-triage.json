@@ -1,0 +1,196 @@
+{
+  "name": "05 - Support Ticket Triage (Gemini Classify + Route)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 05 Support Ticket Triage\nWebhook receives a ticket -> Gemini classifies category/priority/sentiment and drafts a reply -> urgent tickets alert on-call on Telegram instantly, the rest are queued in the sheet with the draft ready.\nSetup: HTTP Header Auth credential x-goog-api-key (free Gemini key); TELEGRAM_CHAT_ID; replace Sheet ID.",
+        "height": 220,
+        "width": 460
+      },
+      "id": "516d721e-e913-4229-822a-456c853134ea",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -220,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ticket-in",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "7cb68053-18ac-4448-8d7e-d815af17c0d0",
+      "name": "Ticket Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({contents:[{parts:[{text: 'Triage this support ticket. Strict JSON only: {\"category\":\"outage|billing|feature|account|other\",\"priority\":\"urgent|high|normal|low\",\"sentiment\":\"angry|frustrated|neutral|happy\",\"draft_reply\":\"2-3 sentence polite reply\"}\\n\\nTicket: ' + $json.body.ticket_text}]}]}) }}",
+        "options": {}
+      },
+      "id": "3e21f4a1-3ad6-4066-a8ef-80f41a0ca6ac",
+      "name": "Gemini Classify + Draft",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const t=$input.first().json.candidates[0].content.parts[0].text;\nconst d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));\nreturn [{json:{...d,urgent:d.priority==='urgent',received_at:new Date().toISOString()}}];"
+      },
+      "id": "c7e87b61-e270-4b84-b870-1e4f5b023b6c",
+      "name": "Parse Triage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.urgent }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "49acf0fd-cb3b-4e98-af06-39c601ccab11",
+      "name": "Urgent?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=\ud83d\udea8 URGENT {{ $json.category }} ticket ({{ $json.sentiment }}). Draft reply ready:\\n{{ $json.draft_reply }}",
+        "additionalFields": {}
+      },
+      "id": "ae5239f9-15f4-410d-8b09-0721ab647cf9",
+      "name": "Alert On-Call",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "3ebf3c12-7884-40c1-a989-8fac20d87364",
+      "name": "Queue With Draft",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1040,
+        140
+      ]
+    }
+  ],
+  "connections": {
+    "Ticket Webhook": {
+      "main": [
+        [
+          {
+            "node": "Gemini Classify + Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Classify + Draft": {
+      "main": [
+        [
+          {
+            "node": "Parse Triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Triage": {
+      "main": [
+        [
+          {
+            "node": "Urgent?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent?": {
+      "main": [
+        [
+          {
+            "node": "Alert On-Call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Queue With Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
