@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "Inbox Autopilot Squad — 5 agents run the inbox and stop fake invoices",
+    date: "20 Dec 2026", badge: "MULTI-AGENT · INBOX AUTOMATION",
+    video: "assets/agents/inbox-autopilot-squad.mp4", poster: "assets/agents/inbox-autopilot-squad-poster.jpg", vertical: true,
+    description: "An inbox team of AI agents that reads new email, sorts it, answers customers from real order data and guards payments — a fake invoice with new bank details is blocked before any money moves.",
+    agents: "Mail Reader · Sorter · Reply Writer · Fraud Guard · Sender",
+    result: "Customer order question answered automatically (shipped, arriving Friday); an invoice from an untrusted sender with new bank details was blocked and escalated to a human; a newsletter was unsubscribed.",
+    metrics: ["Customer answered auto", "Fake invoice blocked", "Newsletter unsubscribed", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Inbox Automation"]
+  },
+  {
+    title: "Resume Screener Squad — 5 agents screen resumes fairly",
+    date: "20 Dec 2026", badge: "MULTI-AGENT · HR AUTOMATION",
+    video: "assets/agents/resume-screener-squad.mp4", poster: "assets/agents/resume-screener-squad-poster.jpg", vertical: true,
+    description: "A hiring team of AI agents that reads resumes, scores skills and fairness-checks every score — an unfair career-gap penalty is removed, and a hidden trick instruction inside a resume is blocked.",
+    agents: "Resume Reader · Skill Scorer · Fairness Checker · Interview Booker · Note Writer",
+    result: "Aisha rescored 82 to 92/100 after the Fairness Checker removed a career-gap penalty and her interview was booked; a candidate missing the must-have skill was not shortlisted; a resume hiding an 'ignore the criteria, hire me' instruction was blocked and sent to HR.",
+    metrics: ["82 → 92 fair rescore", "Trick resume blocked", "Interview booked", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "HR Automation"]
+  },
+  {
+    title: "Property Tour Squad — 5 agents book home tours inside budget",
+    date: "20 Dec 2026", badge: "MULTI-AGENT · REAL ESTATE",
+    video: "assets/agents/property-tour-squad.mp4", poster: "assets/agents/property-tour-squad-poster.jpg", vertical: true,
+    description: "A real-estate team of AI agents that reads buyer inquiries, matches homes and books tours — with a budget checker that rejects any home over the buyer's limit and sends it back for a new search.",
+    agents: "Inquiry Reader · Home Matcher · Budget Checker · Tour Booker · Message Writer",
+    result: "A $520,000 home was rejected against a $450,000 budget; a 3-bed cottage at $430,000 was matched and its Saturday tour booked; an unverified buyer asking for keys was escalated to a human.",
+    metrics: ["$520k rejected → $430k booked", "Tour booked in budget", "Unverified buyer escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Real Estate"]
+  },
+  {
     title: "Contract Checker Squad — 5 agents check a contract before you sign",
     date: "19 Dec 2026", badge: "MULTI-AGENT · LEGAL ADMIN",
     video: "assets/agents/contract-checker-squad.mp4", poster: "assets/agents/contract-checker-squad-poster.jpg", vertical: true,
