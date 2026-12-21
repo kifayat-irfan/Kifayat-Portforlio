@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "Onboarding Squad — 5 agents set up a new hire safely",
+    date: "21 Dec 2026", badge: "MULTI-AGENT · HR AUTOMATION",
+    video: "assets/agents/onboarding-squad.mp4", poster: "assets/agents/onboarding-squad-poster.webp", vertical: true,
+    description: "An onboarding team of AI agents that reads a new hire's file, plans their access, security-checks every permission and books laptop and training — a finance-admin grant is rejected and revised before day one.",
+    agents: "HR Reader · Access Planner · Security Checker · IT Booker · Buddy Messenger",
+    result: "Finance-admin access rejected on least-privilege grounds and revised to support tools + read-only reports (finance needs manager approval); laptop LT-07 and training booked; a payroll bank-change request from a personal email was escalated to HR as possible fraud, never auto-changed.",
+    metrics: ["Finance-admin rejected → revised", "Laptop + training booked", "Payroll fraud escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "HR Automation"]
+  },
+  {
+    title: "ShipDelay Rescue Squad — 5 agents rescue late parcels",
+    date: "21 Dec 2026", badge: "MULTI-AGENT · LOGISTICS AUTOMATION",
+    video: "assets/agents/ship-delay-rescue-squad.mp4", poster: "assets/agents/ship-delay-rescue-squad-poster.webp", vertical: true,
+    description: "A shipping team of AI agents that watches tracking, predicts delays with real date maths and reroutes stuck parcels inside a cost cap — an $85 express fix is rejected and replaced with a $42 regional courier.",
+    agents: "Tracking Watcher · Delay Predictor · Route Fixer · Cost Checker · Customer Messenger",
+    result: "Parcel stuck at North Hub predicted 3 days late; $85 express reroute rejected against the $50 rescue cap; $42 regional courier booked arriving on the promised date; a damaged-parcel report was escalated to a human with no refund promised by agents.",
+    metrics: ["3 days late predicted", "$85 rejected → $42 booked", "Damaged parcel escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Logistics Automation"]
+  },
+  {
+    title: "TableFlow Squad — 5 agents run restaurant reservations",
+    date: "21 Dec 2026", badge: "MULTI-AGENT · RESTAURANT AUTOMATION",
+    video: "assets/agents/tableflow-squad.mp4", poster: "assets/agents/tableflow-squad-poster.webp", vertical: true,
+    description: "A restaurant team of AI agents that reads reservations, matches tables and guards against overbooking — a 4-seat table for a party of 6 is rejected, the right window table booked, and a waitlist guest auto-offered a freed slot.",
+    agents: "Reservation Reader · Table Matcher · Overbook Guard · Waitlist Manager · Guest Messenger",
+    result: "Party of 6 first matched to a 4-seat table, rejected by the Overbook Guard, then booked at a 6-seat window table Friday 19:00; a freed table was auto-offered to the waitlist guest; a severe-allergy guarantee request was escalated to manager + kitchen, never auto-promised.",
+    metrics: ["4 seats rejected → 6 booked", "Waitlist auto-offered", "Allergy escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Restaurant Automation"]
+  },
+  {
     title: "Inbox Autopilot Squad — 5 agents run the inbox and stop fake invoices",
     date: "20 Dec 2026", badge: "MULTI-AGENT · INBOX AUTOMATION",
     video: "assets/agents/inbox-autopilot-squad.mp4", poster: "assets/agents/inbox-autopilot-squad-poster.webp", vertical: true,
