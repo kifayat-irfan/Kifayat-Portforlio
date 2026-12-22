@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "WarrantyDesk Squad — 5 agents run warranty claims without wrongful denials",
+    date: "22 Dec 2026", badge: "MULTI-AGENT · RETAIL AUTOMATION",
+    video: "assets/agents/warrantydesk-squad.mp4", poster: "assets/agents/warrantydesk-squad-poster.jpg", vertical: true,
+    description: "A warranty team of AI agents that reads claims, verifies receipts and serial numbers, checks warranty dates and books repairs — a duplicate claim is blocked and a one-digit serial typo stops a wrongful denial.",
+    agents: "Claim Reader · Receipt Checker · Policy Checker · Repair Booker · Customer Messenger",
+    result: "5 fictional claims processed: 2 repairs booked (blender covered to 2027-06-15, microwave to 2028-03-01), 1 duplicate claim for serial SN-8841 blocked, 1 kettle claim revised from deny to human-verify after receipt R-5017 showed serial SN-3319 (one digit typed wrong), 1 expired toaster denied.",
+    metrics: ["5 claims processed", "2 repairs booked", "Duplicate blocked", "Denial withdrawn → human verify", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Retail Automation"]
+  },
+  {
+    title: "RentGuard Squad — 5 agents collect rent politely and catch wrong payments",
+    date: "22 Dec 2026", badge: "MULTI-AGENT · PROPERTY AUTOMATION",
+    video: "assets/agents/rentguard-squad.mp4", poster: "assets/agents/rentguard-squad-poster.jpg", vertical: true,
+    description: "A property team of AI agents that reads the rent ledger, matches payments to the right homes, works out balances and late fees, and sends polite reminders — a harsh eviction-threat draft is rejected and rewritten.",
+    agents: "Ledger Reader · Payment Matcher · Reminder Writer · Tone Checker · Escalation Manager",
+    result: "8 fictional units, $8,450 due: Sara's $1,000 re-matched from wrong unit 2B to 2A; 4 paid, 1 partial ($420 due), 3 unpaid, $4,750 collected, $185 late fees, $3,885 outstanding; 3 polite reminders written; a tenant in hardship was escalated to the human manager with no reminder or eviction threat sent.",
+    metrics: ["Wrong-unit payment caught", "4 paid · 1 partial · 3 unpaid", "$185 late fees computed", "Harsh draft rejected → polite", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Property Automation"]
+  },
+  {
+    title: "QuoteCraft Squad — 5 agents build sales quotes that protect your margin",
+    date: "22 Dec 2026", badge: "MULTI-AGENT · SALES AUTOMATION",
+    video: "assets/agents/quotecraft-squad.mp4", poster: "assets/agents/quotecraft-squad-poster.jpg", vertical: true,
+    description: "A sales team of AI agents that reads a customer request, prices it from your price list, guards your profit margin and writes the proposal — a 25% discount that kills the margin is rejected and revised.",
+    agents: "Request Reader · Price Calculator · Discount Guard · Proposal Writer · Follow-up Messenger",
+    result: "Fictional BrightMart quote: $4,000 list; requested 25% discount ($3,000, 33.3% margin) rejected below the 40% floor; revised to 10% off plus a free training session = $3,600 at 42.4% margin, proposal and follow-up written; custom legal terms and 90-day payment escalated to a human, never auto-promised.",
+    metrics: ["25% discount rejected", "$3,600 revised quote", "42.4% margin protected", "Legal terms escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Sales Automation"]
+  },
+  {
     title: "Onboarding Squad — 5 agents set up a new hire safely",
     date: "21 Dec 2026", badge: "MULTI-AGENT · HR AUTOMATION",
     video: "assets/agents/onboarding-squad.mp4", poster: "assets/agents/onboarding-squad-poster.webp", vertical: true,
