@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "DispatchDesk Squad — 5 agents dispatch repair vans without double-booking",
+    date: "23 Dec 2026", badge: "MULTI-AGENT · FIELD SERVICE AUTOMATION",
+    video: "assets/agents/dispatchdesk-squad.mp4", poster: "assets/agents/dispatchdesk-squad-poster.jpg", vertical: true,
+    description: "A dispatch team of AI agents that reads repair jobs, matches the right technician, works out travel time and checks schedules — a double-booked plumber is rejected and the job is reassigned before anyone is late.",
+    agents: "Job Reader · Skill Matcher · Route Calculator · Schedule Guard · Customer Messenger",
+    result: "3 fictional jobs: Omar (plumber) first assigned to the 10:00 leak was rejected — already booked 09:30–11:00, earliest arrival 11:30, 90 min late; revised to Bilal, 5 km = 10 min, arriving 9:50; Sara (HVAC) to the AC job arriving 10:20; 10 km total, 2 customer messages written; a gas-smell safety case was escalated to a human dispatcher with no van auto-dispatched.",
+    metrics: ["Double-booking rejected", "Arrive 9:50 for 10:00 leak", "10 km total route", "Gas case → human dispatcher", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Field Service Automation"]
+  },
+  {
+    title: "PayrollGuard Squad — 5 agents run payroll and catch impossible timesheets",
+    date: "23 Dec 2026", badge: "MULTI-AGENT · PAYROLL AUTOMATION",
+    video: "assets/agents/payrollguard-squad.mp4", poster: "assets/agents/payrollguard-squad-poster.jpg", vertical: true,
+    description: "A payroll team of AI agents that reads timesheets, counts hours and overtime, checks policy and writes payslips — a 26-hour day with no clock-out is rejected and fixed before anyone is paid wrong.",
+    agents: "Timesheet Reader · Hours Calculator · Policy Checker · Payslip Writer · Staff Messenger",
+    result: "4 fictional staff: Sara's card claiming 58h (26h in one day, missing clock-out) rejected over the 14h daily limit, corrected to 40h and re-approved; Bilal 40h + 4h overtime at 1.5×; 10% tax + 5% pension deducted; net pay $680.00 / $703.80 / $748.00 / $408.00, total net $2,539.80 on $2,988.00 gross; a disputed $200 bonus not in policy was escalated to a human manager with no promise.",
+    metrics: ["26h day rejected → corrected", "Overtime at 1.5× computed", "$2,539.80 total net pay", "Bonus dispute escalated", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Payroll Automation"]
+  },
+  {
+    title: "TripDesk Squad — 5 agents plan a trip that stays inside budget",
+    date: "23 Dec 2026", badge: "MULTI-AGENT · TRAVEL AUTOMATION",
+    video: "assets/agents/tripdesk-squad.mp4", poster: "assets/agents/tripdesk-squad-poster.jpg", vertical: true,
+    description: "A travel team of AI agents that reads your trip request, compares flights and hotels and guards your budget — a $1,420 plan over a $1,200 budget is rejected and rebuilt cheaper.",
+    agents: "Trip Reader · Flight Finder · Hotel Finder · Budget Checker · Itinerary Writer",
+    result: "Fictional Lahore → Dubai trip, 4 nights, $1,200 budget: first plan $520 flight + 4×$180 hotel + $180 extras = $1,420, $220 over budget, rejected; revised plan $380 early flight + 4×$120 hotel + $160 shared extras = $1,020, $180 under budget, approved with day-by-day itinerary; a visa-approval question was escalated to a human — agents give no visa advice and make no promise.",
+    metrics: ["$1,420 rejected → $1,020 approved", "$180 under budget", "Itinerary written", "Visa question → human", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Travel Automation"]
+  },
+  {
     title: "WarrantyDesk Squad — 5 agents run warranty claims without wrongful denials",
     date: "22 Dec 2026", badge: "MULTI-AGENT · RETAIL AUTOMATION",
     video: "assets/agents/warrantydesk-squad.mp4", poster: "assets/agents/warrantydesk-squad-poster.jpg", vertical: true,
