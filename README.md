@@ -9,3 +9,13 @@ Personal portfolio website of Kifayat Irfan, AI Engineer — live at https://kif
 - Contact: kifayatirfan875@gmail.com
 - GitHub: https://github.com/kifayat-irfan
 - LinkedIn: https://www.linkedin.com/in/kifayatifran-aiengineer
+
+## Run with Docker
+
+```bash
+docker compose up --build
+```
+
+Then open http://localhost:8080 — static portfolio site.
+The public live demo is hosted separately (see portfolio); this image is the
+same static site packaged for any Docker host.
