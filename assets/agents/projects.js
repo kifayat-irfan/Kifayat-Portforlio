@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "MenuMargin Squad — 5 agents price a cafe menu and catch the dish eating the profit",
+    date: "24 Dec 2026", badge: "MULTI-AGENT · RESTAURANT AUTOMATION",
+    video: "assets/agents/menumargin-squad.mp4", poster: "assets/agents/menumargin-squad-poster.jpg", vertical: true,
+    description: "A menu-pricing team of AI agents that costs every dish from ingredient prices and guards the food-cost policy — a pasta at 33.9% food cost is rejected, the recipe is trimmed and repriced before the menu is published.",
+    agents: "Menu Reader · Cost Calculator · Margin Guard · Menu Writer · Owner Messenger",
+    result: "Fictional Sunrise Corner Cafe, 30% max food-cost policy: burger $3.00/$12.00 = 25.0% and smoothie $1.85/$6.50 = 28.5% passed; Creamy Alfredo Pasta $3.90/$11.50 = 33.9% rejected ($0.45 over budget per plate), revised by trimming parmesan 40g to 30g and repricing to $12.50 — cost $3.62 = 29.0%, approved; 3 verified dishes published; a peanut satay wrap with unknown allergens was held off the menu and escalated to the owner, never auto-published.",
+    metrics: ["33.9% pasta rejected → 29.0%", "Recipe trimmed + repriced", "3 dishes published", "Allergen unknown → owner", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Restaurant Automation"]
+  },
+  {
+    title: "PermitPath Squad — 5 agents check a building permit before it gets refused",
+    date: "24 Dec 2026", badge: "MULTI-AGENT · PERMIT AUTOMATION",
+    video: "assets/agents/permitpath-squad.mp4", poster: "assets/agents/permitpath-squad-poster.jpg", vertical: true,
+    description: "A permit-checking team of AI agents that measures setbacks, checks required documents and calculates fees against the rules — an extension wall 0.8 m too close to the boundary is rejected and the plan is slid back before submission.",
+    agents: "Application Reader · Zoning Checker · Document Guard · Fee Calculator · Submission Writer",
+    result: "Fictional side extension (not legal advice): Plan A 24 m² with wall 2.2 m from boundary vs 3.0 m rule rejected, documents 4/5 (fire safety plan missing), fee $468; revised Plan B wall at 3.1 m, 18.6 m², lot coverage 24.1% of 40% limit, documents 5/5, fee $403.20 — $64.80 saved; a fence-height variance with a neighbour objection was escalated to a human officer with no promise of approval.",
+    metrics: ["2.2 m rejected → 3.1 m pass", "Documents 4/5 → 5/5", "Fee $468 → $403.20", "Variance → human officer", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Permit Automation"]
+  },
+  {
+    title: "CartRecovery Squad — 5 agents win back abandoned carts without selling below cost",
+    date: "24 Dec 2026", badge: "MULTI-AGENT · E-COMMERCE AUTOMATION",
+    video: "assets/agents/cartrecovery-squad.mp4", poster: "assets/agents/cartrecovery-squad-poster.jpg", vertical: true,
+    description: "A cart-recovery team of AI agents that reads abandoned carts, segments shoppers, guards discount policy and queues personal win-back messages — a 30% discount that sells below cost is rejected and revised.",
+    agents: "Cart Watcher · Shopper Segmenter · Message Writer · Offer Guard · Send Scheduler",
+    result: "4 fictional abandoned carts totalling $449: a drafted 30% off Daniel's $110 low-margin cart (pays $77 vs $86 cost, $9 below cost) was rejected over the 10% low-margin cap and revised to 10% off (pays $99, $13 profit); Maya VIP 15% off and Priya free shipping approved; 3 messages queued for $354 of cart value; a shopper threatening a chargeback was escalated to human support with no automated discount sent.",
+    metrics: ["30% below-cost rejected → 10%", "3 messages queued · $354 carts", "VIP / new-shopper segments", "Chargeback → human support", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "E-Commerce Automation"]
+  },
+  {
     title: "DispatchDesk Squad — 5 agents dispatch repair vans without double-booking",
     date: "23 Dec 2026", badge: "MULTI-AGENT · FIELD SERVICE AUTOMATION",
     video: "assets/agents/dispatchdesk-squad.mp4", poster: "assets/agents/dispatchdesk-squad-poster.jpg", vertical: true,
