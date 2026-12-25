@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "LabResult Guard Squad — 5 agents stop a lab result reaching the wrong patient",
+    date: "25 Dec 2026", badge: "MULTI-AGENT · HEALTHCARE ADMIN AUTOMATION",
+    video: "assets/agents/labresult-squad.mp4", poster: "assets/agents/labresult-squad-poster.jpg", vertical: true,
+    description: "A lab-results team of AI agents that checks patient identity and reference ranges before anything is sent — a result routed to the wrong record is rejected and rerouted, and a critical value goes straight to the human doctor.",
+    agents: "Result Reader · Identity Checker · Range Checker · Doctor Messenger · Patient Notifier",
+    result: "4 fictional results (admin routing only, no diagnosis): glucose LAB-101 routed to wrong record PAT-2047 rejected, rerouted to PAT-2041 and approved; glucose 92 mg/dL and hemoglobin 13.8 g/dL in range, plain report-ready notices; potassium 6.4 mmol/L flagged urgent to the human doctor, patient notice never interprets it; a result with no sample ID held and escalated to human lab staff, never auto-sent.",
+    metrics: ["Wrong patient rejected → rerouted", "Critical K+ 6.4 → doctor now", "Missing sample ID held", "No diagnosis claims", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Healthcare Admin Automation"]
+  },
+  {
+    title: "GrantDoc Squad — 5 agents check a grant pack before the deadline kills it",
+    date: "25 Dec 2026", badge: "MULTI-AGENT · DOCUMENT AUTOMATION",
+    video: "assets/agents/grantdoc-squad.mp4", poster: "assets/agents/grantdoc-squad-poster.jpg", vertical: true,
+    description: "A document-checking team of AI agents that verifies required files, file rules, budget cap and deadline — a budget $400 over cap is rejected and trimmed, and a missing attested document stops the pack honestly.",
+    agents: "Requirement Reader · Document Checker · Budget Calculator · Deadline Guard · Pack Writer",
+    result: "Fictional Future Scholars Grant pack: documents 5/6, transcript 8.4 MB over the 5 MB limit with a wrong filename flagged with a fix plan; budget $12,400 rejected $400 over the $12,000 cap, revised by trimming equipment $1,300 to $700 = $11,800, $200 under cap; 14 days to deadline computed; missing attested degree copy escalated to the human applicant, pack stamped NOT READY, never auto-submitted, no award promised.",
+    metrics: ["$12,400 rejected → $11,800", "Documents 5/6 checked", "14 days to deadline", "Missing doc → NOT READY", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Document Automation"]
+  },
+  {
+    title: "SupplierDock Squad — 5 agents catch a supplier invoice overbilling $480",
+    date: "25 Dec 2026", badge: "MULTI-AGENT · WAREHOUSE AUTOMATION",
+    video: "assets/agents/supplierdock-squad.mp4", poster: "assets/agents/supplierdock-squad-poster.jpg", vertical: true,
+    description: "A warehouse receiving team of AI agents that three-way matches purchase order, delivery note and invoice — billed units that never arrived and a price uplift are rejected before payment.",
+    agents: "Delivery Reader · Count Checker · Price Matcher · Payment Guard · Supplier Messenger",
+    result: "Fictional PO $2,220 vs invoice $2,700: steel brackets billed 120 x $14 = $1,680 but only 100 delivered at PO price $12, overbilled $480 rejected; tape 80 x $6 matched cleanly; 10 damaged gloves ($90) held and escalated to the human warehouse manager; revised payable $2,130 approved, $570 blocked vs invoice, corrected-invoice request drafted for the supplier.",
+    metrics: ["$480 overbilling rejected", "Payable $2,700 → $2,130", "3-way match PO/delivery/invoice", "Damaged $90 held → human", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Warehouse Automation"]
+  },
+  {
     title: "MenuMargin Squad — 5 agents price a cafe menu and catch the dish eating the profit",
     date: "24 Dec 2026", badge: "MULTI-AGENT · RESTAURANT AUTOMATION",
     video: "assets/agents/menumargin-squad.mp4", poster: "assets/agents/menumargin-squad-poster.jpg", vertical: true,
