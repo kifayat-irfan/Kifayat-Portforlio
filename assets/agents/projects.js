@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "FleetFuel Squad — 5 agents catch a fuel claim bigger than the tank",
+    date: "26 Dec 2026", badge: "MULTI-AGENT · FLEET AUTOMATION",
+    video: "assets/agents/fleetfuel-squad.mp4", poster: "assets/agents/fleetfuel-squad-poster.jpg", vertical: true,
+    description: "A fuel-card checking team of AI agents that verifies every fill against tank capacity, route and odometer — an impossible 180-litre claim is rejected and revised to the 132-litre receipt, and a backwards odometer goes to the human fleet manager.",
+    agents: "Fuel Reader · Route Checker · Consumption Calculator · Fraud Guard · Driver Messenger",
+    result: "4 fictional fuel fills: Truck T-7 claimed 180L into a 150L tank, rejected, revised to the 132L receipt and approved; Van V-3 used 45L over 450 km = 10.0 L/100km, normal; Car C-2 spiked to 19 L/100km against a baseline of 8, driver politely asked for the receipt photo with no accusation; Truck T-9 odometer ran backwards 128,400 to 128,150 km, held and escalated to the human fleet manager, never auto-approved. Claimed 353L, approved 177L.",
+    metrics: ["180L claim rejected → 132L", "10.0 L/100km verified normal", "19 L/100km spike flagged", "Backwards odometer held", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Fleet Automation"]
+  },
+  {
+    title: "AdSpend Guard Squad — 5 agents stop ad spend breaking the monthly cap",
+    date: "26 Dec 2026", badge: "MULTI-AGENT · MARKETING AUTOMATION",
+    video: "assets/agents/adspend-squad.mp4", poster: "assets/agents/adspend-squad-poster.jpg", vertical: true,
+    description: "An ad-budget guard team of AI agents that watches daily caps, cost per sale and tracking health — a cap raise that would break the monthly budget is rejected and replaced with a reallocation, and a zero-sale campaign is paused.",
+    agents: "Spend Reader · Budget Checker · Performance Analyst · Pause Guard · Owner Reporter",
+    result: "4 fictional campaigns: Search Ads spent $412 against a $400 daily cap; raising it to $500/day was rejected because it projects $28,500/month against a $27,000 cap, revised to moving $60/day from Video to Search with the $850 daily total unchanged and approved; Video Ads spent $180 with 0 sales and was paused, restart needs human owner approval; Retargeting made 24 sales at $4.00 CPA and scaled +20% inside cap; Social Ads tracking pixel missing, held for a human marketer, never auto-paused or scaled. Owner report: $762 spent, 56 known sales, $12.29 blended CPA on tracked spend.",
+    metrics: ["$500 raise rejected → $60 moved", "$180 / 0 sales paused", "$4.00 CPA scaled +20%", "Missing pixel held", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Marketing Automation"]
+  },
+  {
+    title: "DonorDesk Squad — 5 agents stop a duplicate donation being receipted twice",
+    date: "26 Dec 2026", badge: "MULTI-AGENT · CHARITY AUTOMATION",
+    video: "assets/agents/donordesk-squad.mp4", poster: "assets/agents/donordesk-squad-poster.jpg", vertical: true,
+    description: "A donation-desk team of AI agents that checks duplicates and donor identity before receipts and thank-yous go out — a repeated transaction is voided, an anonymous gift stays private, and a name mismatch waits for a human finance officer.",
+    agents: "Donation Reader · Duplicate Checker · Receipt Writer · Thank-You Messenger · Finance Guard",
+    result: "5 fictional donations: Ayesha's $250 arrived twice with the same transaction ID, the copy was rejected and voided so only one receipt was issued; Bilal's $75 was receipted and thanked; an anonymous $500 was receipted to finance records only with no public thank-you; a $1,000 gift where donor name did not match card name was held for the human finance officer with no receipt or thank-you; Sara's $40 monthly gift was receipted with the next date computed. Recognised total $865, held and duplicate amounts excluded.",
+    metrics: ["Duplicate $250 voided", "Anonymous $500 kept private", "$1,000 mismatch held", "$865 recognised total", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Charity Automation"]
+  },
+  {
     title: "LabResult Guard Squad — 5 agents stop a lab result reaching the wrong patient",
     date: "25 Dec 2026", badge: "MULTI-AGENT · HEALTHCARE ADMIN AUTOMATION",
     video: "assets/agents/labresult-squad.mp4", poster: "assets/agents/labresult-squad-poster.jpg", vertical: true,
