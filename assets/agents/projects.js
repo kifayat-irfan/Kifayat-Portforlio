@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "SeatPlan Squad — 5 agents place every child in the right class",
+    date: "27 Dec 2026", badge: "MULTI-AGENT · SCHOOL ADMISSIONS AUTOMATION",
+    video: "assets/agents/seatplan-squad.mp4", poster: "assets/agents/seatplan-squad-poster.jpg", vertical: true,
+    description: "A school admissions team of AI agents that checks age, seats, fees and documents before any child is admitted — a 6-year-old placed in Grade 2 is rejected and moved to Grade 1's last seat, and a missing custody document goes to the human principal.",
+    agents: "Application Reader · Age Checker · Seat Guard · Fee Calculator · Parent Messenger",
+    result: "5 fictional applications: Sara (born 10 Jan 2020) applied for Grade 2 but is 6 at the 1 Sep 2026 cutoff where Grade 2 needs 7, placement rejected, revised to Grade 1 taking the last seat 30/30 and approved at $1,200; Bilal's claimed 50% sibling discount ($600) rejected over the 20% policy cap, revised to $960 and approved in Grade 2; Zara Grade 3 approved at $1,200 with parent message; Omar applied to full Grade 1 and took waitlist position 1 with no seat promised; Hana's missing custody/guardian document held and escalated to the human principal, no admission promised. Total admitted fees $3,360.",
+    metrics: ["Age 6 in Grade 2 rejected → Grade 1", "50% discount rejected → $960", "Last seat 30/30 filled", "Waitlist + principal escalation", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "School Admissions Automation"]
+  },
+  {
+    title: "MeterMind Squad — 5 agents catch a meter reading that went backwards",
+    date: "27 Dec 2026", badge: "MULTI-AGENT · UTILITY BILLING AUTOMATION",
+    video: "assets/agents/metermind-squad.mp4", poster: "assets/agents/metermind-squad-poster.jpg", vertical: true,
+    description: "A utility billing team of AI agents that checks meter readings, usage spikes and tariff maths before any bill is charged — a backwards reading is rejected and corrected from the meter photo, and a broken seal goes to a human inspector.",
+    agents: "Meter Reader · Usage Calculator · Tariff Checker · Leak Guard · Customer Messenger",
+    result: "4 fictional meters (tariff: first 200 kWh at $0.12, then $0.18, plus $5 fixed): Fatima's reading 8,900 to 8,750 went backwards and was rejected, revised from the meter photo to 9,050 = 150 kWh, bill $23.00 approved; Ahmed 350 kWh billed $56.00 normal; Corner Cafe 900 kWh against a 300 baseline (3x spike) bill $155.00 calculated but held for a customer leak/fault check before charging, no accusation; a home with a broken meter seal held and escalated to a human inspector with no bill finalised and no tampering accusation. Approved total $79.00.",
+    metrics: ["Backwards reading rejected → $23.00", "350 kWh billed $56.00", "3x cafe spike held for check", "Broken seal → human inspector", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Utility Billing Automation"]
+  },
+  {
+    title: "EventGate Squad — 5 agents run the gate and stop duplicate tickets",
+    date: "27 Dec 2026", badge: "MULTI-AGENT · EVENT TICKETING AUTOMATION",
+    video: "assets/agents/eventgate-squad.mp4", poster: "assets/agents/eventgate-squad-poster.jpg", vertical: true,
+    description: "An event gate team of AI agents that checks capacity, payments and duplicate scans before anyone walks in — a group booking over capacity is trimmed to exactly full, and the same ticket scanned twice is turned away.",
+    agents: "Ticket Reader · Duplicate Guard · Capacity Checker · Payment Checker · Gate Messenger",
+    result: "Fictional hall, capacity 500 with 496 tickets issued: Maya's group booking of 6 would reach 502 and was rejected, revised to 4 for exactly 500/500 issued, payment confirmed, hall full; ticket T-881 admitted with wristband, then the same T-881 scanned again 7 minutes later and the second entry rejected with a polite gate message; Ali's VIP ticket payment confirmed and fast-lane check-in approved; ticket T-512 where ID name did not match ticket name held and escalated to the human gate manager, no entry promised, no accusation.",
+    metrics: ["502 rejected → exactly 500/500", "Duplicate T-881 turned away", "VIP fast-lane check-in", "ID mismatch → gate manager", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Event Ticketing Automation"]
+  },
+  {
     title: "FleetFuel Squad — 5 agents catch a fuel claim bigger than the tank",
     date: "26 Dec 2026", badge: "MULTI-AGENT · FLEET AUTOMATION",
     video: "assets/agents/fleetfuel-squad.mp4", poster: "assets/agents/fleetfuel-squad-poster.jpg", vertical: true,
