@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "ColdChain Squad — 5 agents catch a sensor reading minus 40 degrees",
+    date: "28 Dec 2026", badge: "MULTI-AGENT · COLD-CHAIN AUTOMATION",
+    video: "assets/agents/coldchain-squad.mp4", poster: "assets/agents/coldchain-squad-poster.jpg", vertical: true,
+    description: "A vaccine-fridge team of AI agents that checks temperature, excursion time and logger data before any stock is released — an impossible minus-40 reading is rejected and corrected from the backup sensor, and a warm box is quarantined for the human pharmacist.",
+    agents: "Temp Reader · Range Checker · Excursion Timer · Stock Guard · Alert Messenger",
+    result: "4 fictional cold-chain boxes, 350 vials (demo policy 2-8C, excursion limit 30 minutes above 8C): Box C read -40.0C, an impossible sensor glitch, rejected and revised from the backup sensor to 5.1C, 60 vials released; Box A steady at 4.6C with 0 minutes above 8C, 120 vials released (180 total); Box B at 11.4C for 47 minutes above 8C, 17 minutes past the limit, rejected for use and 80 vials quarantined with no medical claim made — the human pharmacist decides; Box D logger data missing, 90 vials held and escalated to the human pharmacist with no temperature invented. Auto-released without checks: 0.",
+    metrics: ["-40C glitch rejected → 5.1C", "180 vials released", "47 min excursion quarantined", "Missing logger held", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Cold-Chain Automation"]
+  },
+  {
+    title: "ShiftSwap Squad — 5 agents stop a midnight finish becoming a 6am start",
+    date: "28 Dec 2026", badge: "MULTI-AGENT · WORKFORCE AUTOMATION",
+    video: "assets/agents/shiftswap-squad.mp4", poster: "assets/agents/shiftswap-squad-poster.jpg", vertical: true,
+    description: "A shift-swap team of AI agents that checks rest hours, weekly overtime caps and certificates before any swap is approved — a 6-hour rest swap is rejected and moved later, and a forklift shift without certification goes to the human manager.",
+    agents: "Swap Reader · Rest Checker · Overtime Calculator · Skill Matcher · Team Messenger",
+    result: "4 fictional swap requests (minimum 11h rest, 40h weekly cap): Maya's Friday shift to Sofia approved with 16h rest and week 24 to 32h; Dan's Saturday 6am shift to Ben rejected because Ben finishes at midnight leaving only 6h rest, revised to Dan's Sunday 2pm-10pm shift with 16h rest and approved; Priya's Thursday 8h to Tom rejected at 38+8=46h over the 40h cap, revised as a split — Tom 9-11am to exactly 40h, Ana 11am-5pm 20 to 26h — approved; Leo's forklift night shift to Sam held because Sam lacks forklift certification, escalated to the human manager with no swap promised. 3 swaps sorted, 1 held, 0 auto-approved without checks.",
+    metrics: ["6h rest rejected → 16h", "46h over cap → split 40h/26h", "Clean swap approved", "No forklift cert held", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Workforce Automation"]
+  },
+  {
+    title: "PetStay Squad — 5 agents stop an expired vaccine at pet check-in",
+    date: "28 Dec 2026", badge: "MULTI-AGENT · PET BOARDING AUTOMATION",
+    video: "assets/agents/petstay-squad.mp4", poster: "assets/agents/petstay-squad-poster.jpg", vertical: true,
+    description: "A pet-hotel team of AI agents that checks vaccinations, kennel capacity by size and fees before any stay is confirmed — an expired vaccine is rejected until renewed, and a pet needing insulin goes to human staff.",
+    agents: "Booking Reader · Vaccine Checker · Kennel Guard · Fee Calculator · Owner Messenger",
+    result: "Fictional Paws & Rest Pet Hotel (small kennels 11/12 booked, large 6/6 full; small $25/night, large $40, play $8/day): Milo approved into the last small kennel 12/12, 4 nights $100 plus play $32 = $132; Bella's vaccination expired 20 Dec 2026, 31 days before 20 Jan 2027 check-in, rejected, then approved at $75 after the owner uploaded a renewed record valid to 20 Dec 2027; Bruno the large dog rejected for 10-13 Jan with large kennels 6/6 full, never placed in a small kennel, revised to 17-20 Jan and approved at $120; Coco the cat on insulin twice daily held and escalated to human staff, never auto-approved. 3 confirmed bookings, $327 confirmed fees.",
+    metrics: ["Expired vaccine rejected → renewed", "Last small kennel 12/12", "Large kennels full → moved dates", "Insulin care → human staff", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Pet Boarding Automation"]
+  },
+  {
     title: "SeatPlan Squad — 5 agents place every child in the right class",
     date: "27 Dec 2026", badge: "MULTI-AGENT · SCHOOL ADMISSIONS AUTOMATION",
     video: "assets/agents/seatplan-squad.mp4", poster: "assets/agents/seatplan-squad-poster.jpg", vertical: true,
