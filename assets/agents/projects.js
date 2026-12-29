@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "KeyHandover Squad — 5 agents reject a $300 deposit deduction with no photo",
+    date: "29 Dec 2026", badge: "MULTI-AGENT · PROPERTY MANAGEMENT",
+    video: "assets/agents/keyhandover-squad.mp4", poster: "assets/agents/keyhandover-squad-poster.jpg", vertical: true,
+    description: "A property-management team of AI agents that checks photo evidence, deposit maths and the full key set before any handover is signed off — a deduction without a photo is removed, and a disputed claim goes to the human manager.",
+    agents: "Key Clerk · Photo Inspector · Deposit Ledger · Key Set Checker · Handover Messenger",
+    result: "4 fictional handovers, $5,500 total deposits (demo policy: photo evidence per deduction, keys front door+mailbox+fob, agent authority $500): Flat 2B $300 wall-repaint deduction with no photo rejected and removed, $150 photo-backed carpet clean stands, $1,350 refund from $1,500; Flat 4A clean handover, $1,200 refunded in full; Flat 3C issued only the front-door key with mailbox+fob missing, handover rejected until the correct full set was issued and verified, $920 refund after an $80 photo-backed deduction; Flat 5D disputed $900 damage claim above the $500 agent authority with meter reading missing, $1,800 deposit held and escalated to the human property manager, no reading invented. $3,470 refunds approved, $230 approved deductions, auto-approved without checks: 0.",
+    metrics: ["$300 no-photo deduction removed", "$3,470 refunds approved", "Wrong key set rejected → fixed", "$900 dispute held for manager", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Property Automation"]
+  },
+  {
+    title: "CourseSeat Squad — 5 agents untangle a double-booked last seat",
+    date: "29 Dec 2026", badge: "MULTI-AGENT · ENROLMENT AUTOMATION",
+    video: "assets/agents/courseseat-squad.mp4", poster: "assets/agents/courseseat-squad-poster.jpg", vertical: true,
+    description: "A course-enrolment automation team of AI agents that allocates seats, checks prerequisites and payments, and promotes the waitlist automatically — two learners chasing one last seat are sorted without double-booking.",
+    agents: "Intake Reader · Seat Allocator · Prerequisite Checker · Waitlist Manager · Confirmation Messenger",
+    result: "5 fictional enrolment requests (Python Level 2, 12 seats, 10 already taken): Aisha clean-approved into seat 11/12; Omar and Liam both claimed the last seat (13 learners for 12 seats), rejected as a double-booking — Omar applied first and was confirmed seat 12/12, Liam waitlisted #1 then automatically promoted when Noah cancelled, class 12/12 full, waitlist empty; Zara applied for Level 2 without the Level 1 prerequisite, rejected and moved to Python Foundation seat 7/16; Yusuf paid 120 against a 150 fee (difference -30), held and escalated to the human coordinator with no seat promised. Auto-confirmed without checks: 0.",
+    metrics: ["Double-booked seat untangled", "Waitlist auto-promoted 12/12", "Missing prerequisite → Foundation", "Payment mismatch held", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Enrolment Automation"]
+  },
+  {
+    title: "ClaimPhoto Squad — 5 agents catch the same photo in two claims",
+    date: "29 Dec 2026", badge: "MULTI-AGENT · INSURANCE CLAIMS",
+    video: "assets/agents/claimphoto-squad.mp4", poster: "assets/agents/claimphoto-squad-poster.jpg", vertical: true,
+    description: "An insurance-claims team of AI agents that checks claim photos for reuse, amounts against policy limits and photo metadata before anything is approved — a recycled photo is rejected, and unclear evidence goes to a human adjuster.",
+    agents: "Claim Reader · Photo Checker · Limit Guard · Evidence Reviewer · Claim Messenger",
+    result: "4 fictional claims at fictional ClearCover Demo Insurance (demo only, not insurance advice): Omar clean claim approved $850 under a $2,000 limit with a fresh photo dated 1 day after the incident; Lena's photo hash 10df62c8b8 was identical to previous claim CL-154, rejected as a reused old photo, then approved $620 under a $1,500 limit after fresh dated photos (new hash b8a631d9a4); Ravi claimed $4,800 against a $3,000 limit, $1,800 over, rejected and revised capped with the maths shown ($4,800 - $1,800 = $3,000) and approved at the cap; Maya's photo metadata was missing and damage unclear, held and escalated to a human adjuster with no payout approved or promised. 3 approved, $4,470 total, 0 approved beyond limit, 0 auto-approved on unclear evidence.",
+    metrics: ["Reused photo hash caught", "$4,800 claim capped to $3,000", "$4,470 approved in demo", "Unclear evidence → adjuster", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Claims Automation"]
+  },
+  {
     title: "ColdChain Squad — 5 agents catch a sensor reading minus 40 degrees",
     date: "28 Dec 2026", badge: "MULTI-AGENT · COLD-CHAIN AUTOMATION",
     video: "assets/agents/coldchain-squad.mp4", poster: "assets/agents/coldchain-squad-poster.jpg", vertical: true,
