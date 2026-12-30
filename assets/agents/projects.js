@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "TenderBid Squad — 5 agents catch a $10,200 bid that adds up to $9,600",
+    date: "30 Dec 2026", badge: "MULTI-AGENT · PROCUREMENT",
+    video: "assets/agents/tenderbid-squad.mp4", poster: "assets/agents/tenderbid-squad-poster.jpg", vertical: true,
+    description: "A procurement team of AI agents that checks every tender bid pack for required documents, signatures, deadline and pricing maths before it is accepted — an incomplete pack is sent back, and a bid above their authority goes to the human procurement manager.",
+    agents: "Bid Clerk · Document Checker · Pricing Auditor · Compliance Guard · Bid Messenger",
+    result: "4 fictional bids (demo policy: required documents tax certificate + company registration + bank guarantee + signed declaration, submission deadline enforced, agent authority $15,000): Nova Office Supplies $12,400 clean pack accepted for evaluation; BrightPrint Co $11,850 rejected with bank guarantee missing and declaration unsigned, then accepted after the revised pack added both and was rechecked; QuickStationery stated total $10,200 rejected because its items sum to $9,600 ($4,200+$3,100+$2,300), corrected to $9,600 and accepted; Metro Supplies Group $21,500, $6,500 above the $15,000 authority with an unclear subcontractor declaration, held and escalated to the human procurement manager, never approved. Accepted total $33,850, awards promised: 0, auto-approved without checks: 0.",
+    metrics: ["$600 pricing error corrected", "Missing guarantee + signature fixed", "$33,850 accepted for evaluation", "$21,500 bid held for manager", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Procurement Automation"]
+  },
+  {
+    title: "RoomTurn Squad — 5 agents turn hotel rooms around automatically",
+    date: "30 Dec 2026", badge: "MULTI-AGENT · HOTEL AUTOMATION",
+    video: "assets/agents/roomturn-squad.mp4", poster: "assets/agents/roomturn-squad-poster.jpg", vertical: true,
+    description: "A hotel housekeeping automation team of AI agents: a checkout automatically triggers cleaning assignment, inspection and restock checks, and only a room that passes everything is signalled ready to the front desk.",
+    agents: "Checkout Listener · Cleaning Scheduler · Room Inspector · Restock Checker · Front Desk Messenger",
+    result: "4 fictional checkout rooms at fictional Harbour View Hotel (inspection checklist: bed made, bathroom sanitised, towels replaced, minibar restocked): Room 302 failed its first inspection 3/4 with the bathroom not sanitised, rejected and sent back for a re-clean, then passed 4/4 and was signalled READY; Room 301 passed 4/4 with minibar/linen restock ok, READY; Room 305 was reprioritised ahead of Room 308 for a 12:30 VIP early check-in and was READY at 12:05; Room 308 had a broken shower head and water damage, held out of order and escalated to human maintenance, never marked ready or sold. 3 ready, 1 held, rooms signalled ready without all checks: 0.",
+    metrics: ["Checkout auto-triggers cleaning", "Failed inspection → re-clean → ready", "VIP room ready 12:05 for 12:30", "Damaged room held, never sold", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Hotel Automation"]
+  },
+  {
+    title: "CarServiceDesk Squad — 5 agents catch the wrong alternator before fitting",
+    date: "30 Dec 2026", badge: "MULTI-AGENT · AUTO REPAIR",
+    video: "assets/agents/carservicedesk-squad.mp4", poster: "assets/agents/carservicedesk-squad-poster.jpg", vertical: true,
+    description: "An auto-repair service-desk team of AI agents that reads job cards, checks the exact part against stock, calculates the estimate and respects each customer's approved spend limit — work over the limit waits for the customer, and a safety fault goes to the master technician.",
+    agents: "Job Card Reader · Parts Checker · Estimate Calculator · Approval Guard · Customer Messenger",
+    result: "4 fictional job cards (labour $40/hr in demo data): Car A brake pads BP-110 in stock, estimate $110+$70=$180 within the $250 customer limit, approved; Car B picked alternator ALT-220 was for the wrong model and was rejected before fitting, correct ALT-240 pulled and rechecked, estimate $240+$80=$320 within the $400 limit, approved after the fix; Car C clutch estimate $480+$160=$640 against a $450 approved limit ($190 over), held for customer approval with work not started and no promise made; Car D safety-critical cracked brake hose held and escalated to the human master technician, never released as safe. 2 approved, 2 held, work started over customer limit: 0, cars released as safe by agents: 0.",
+    metrics: ["Wrong part caught before fitting", "$180 + $320 estimates approved", "$640 over limit held for customer", "Safety fault → master technician", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Service Desk Automation"]
+  },
+  {
     title: "KeyHandover Squad — 5 agents reject a $300 deposit deduction with no photo",
     date: "29 Dec 2026", badge: "MULTI-AGENT · PROPERTY MANAGEMENT",
     video: "assets/agents/keyhandover-squad.mp4", poster: "assets/agents/keyhandover-squad-poster.jpg", vertical: true,
