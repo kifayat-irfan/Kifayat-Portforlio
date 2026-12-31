@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "RefillGuard Squad — 5 agents catch a 40mg refill when the record says 20mg",
+    date: "31 Dec 2026", badge: "MULTI-AGENT · PHARMACY",
+    video: "assets/agents/refillguard-squad.mp4", poster: "assets/agents/refillguard-squad-poster.jpg", vertical: true,
+    description: "A pharmacy refill safety team of AI agents that checks every refill request against the prescription record, timing and safety flags before it reaches the pharmacist — a wrong strength is sent back, and anything risky goes to the human pharmacist.",
+    agents: "Refill Clerk · Record Checker · Safety Checker · Timing Guard · Patient Messenger",
+    result: "4 fictional refill requests (demo policy: strength must match prescription record, too-early refills held for patient confirmation, controlled/interaction flags escalated to a human pharmacist, agents never dispense): Sara Metformin 500mg x60 clean (record matches, 3 refills remaining, due, 240 in stock) ready for human pharmacist review; Bilal requested 40mg vs record 20mg, rejected and sent back, corrected to 20mg, rechecked, ready for pharmacist review; Hira filled 10 days ago on a 30-day supply, 20 days early (next due 2027-01-20), held for patient confirmation, not prepared; Omar controlled-medicine flag + interaction flag, held and escalated to the human pharmacist. 2 ready for pharmacist review, 1 held, 1 escalated, medicines dispensed by agents: 0, medical decisions approved by agents: 0, medicines promised: 0.",
+    metrics: ["40mg vs 20mg caught + corrected", "2 ready for pharmacist review", "20-days-early refill held", "Interaction flag → pharmacist", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Pharmacy Automation"]
+  },
+  {
+    title: "BusRoute Squad — 5 agents catch 31 students on a 30-seat school bus",
+    date: "31 Dec 2026", badge: "MULTI-AGENT · SCHOOL TRANSPORT",
+    video: "assets/agents/busroute-squad.mp4", poster: "assets/agents/busroute-squad-poster.jpg", vertical: true,
+    description: "A school transport team of AI agents that checks every bus route for seat capacity, correct stops, arrival time and authorised pickup people — an over-full bus is sent back, and a child is never released to someone not on the authorised list.",
+    agents: "Route Reader · Stop Checker · Capacity Guard · Pickup Guardian · Transport Messenger",
+    result: "4 fictional routes at fictional Sunrise School, bell 08:00: Bus B Oak Route rejected at 31 students vs 30 seats with Leo M. assigned to a stop not on the route, Leo reassigned to Bus A, both buses rechecked, Bus B approved at exactly 30/30 departing 07:10; Bus A Maple Route approved clean at 29/30, departs 07:15, arrives 07:47 before the bell; Bus C Hill Route held — Station Road closure detour +17 min / +5.0 km pushes arrival to 08:12, 12 min after the bell, held for human transport manager and parent confirmation with no new time promised; Bus D Garden Route escalated — Sam R. not on Zara K.'s authorised pickup list, student never released, escalated to the human transport manager. 2 approved, 1 held, 1 escalated, buses approved over capacity: 0, students released to unauthorised people: 0, new times promised: 0.",
+    metrics: ["31/30 over-capacity caught + fixed", "2 routes approved, on time", "Detour arrival 08:12 held", "Unauthorised pickup refused", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Transport Automation"]
+  },
+  {
+    title: "IrrigationFlow Squad — 5 agents water the farm from soil-sensor triggers",
+    date: "31 Dec 2026", badge: "MULTI-AGENT · FARM AUTOMATION",
+    video: "assets/agents/irrigationflow-squad.mp4", poster: "assets/agents/irrigationflow-squad-poster.jpg", vertical: true,
+    description: "A farm irrigation automation team of AI agents: a dry soil-moisture sensor reading automatically triggers a watering plan, a rain-forecast check and a tank/budget check before any channel gate opens — and a faulty sensor goes to the human farm manager.",
+    agents: "Sensor Listener · Water Planner · Rain Checker · Tank Guard · Farm Messenger",
+    result: "4 fictional zones at fictional Green Valley Farm (tank 5,000 L, daily budget 2,500 L): North Field dry at 18% moisture watered to 35% target with 1,020 litres, gate opened, tank 5,000 to 3,980 L; East Field first plan of 2,300 litres to 45% rejected because it ignored a 12 mm rain forecast and broke the daily budget, revised to 1,000 litres to 32%, rechecked and approved, tank 3,980 to 2,980 L, total used 2,020 of 2,500 L; South Field already wet at 38% with rain coming, skipped with 0 litres; West Field sensor fault (-1% reading, pump 0.8 bar) held with gate closed and escalated to the human farm manager, never auto-watered. Zones watered without all checks: 0, yield promised: 0.",
+    metrics: ["Sensor auto-triggers watering", "2,300 L over-plan → 1,000 L", "2,020 / 2,500 L budget used", "Faulty sensor → farm manager", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Farm Automation"]
+  },
+  {
     title: "TenderBid Squad — 5 agents catch a $10,200 bid that adds up to $9,600",
     date: "30 Dec 2026", badge: "MULTI-AGENT · PROCUREMENT",
     video: "assets/agents/tenderbid-squad.mp4", poster: "assets/agents/tenderbid-squad-poster.jpg", vertical: true,
