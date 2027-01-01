@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "BakeryOrder Squad — 5 agents send back a nut-free cake with hazelnut filling",
+    date: "1 Jan 2027", badge: "MULTI-AGENT · BAKERY ORDERS",
+    video: "assets/agents/bakeryorder-squad.mp4", poster: "assets/agents/bakeryorder-squad-poster.jpg", vertical: true,
+    description: "A custom-cake order desk team of AI agents that checks recipe scaling, oven capacity, allergens and deposits before any cake is promised — a nut-free order with hazelnut filling is sent back, and a severe-allergy guarantee request goes to the human head baker.",
+    agents: "Order Reader · Recipe Checker · Oven Scheduler · Allergen Guard · Customer Messenger",
+    result: "4 fictional orders at fictional Golden Crust Bakery: ORD-102 declared nut-free but hazelnut praline filling contains tree nut, rejected and sent back, filling swapped to chocolate fudge, allergens rechecked nut-free, approved pickup 15:00; ORD-101 vanilla sponge scaled x2 for 24 servings (flour 250g to 500g, eggs 4 to 8), oven rack free, bake 15:00-15:40, approved pickup 16:00; ORD-103 wedding cake for 80 held — all 4 oven racks booked until 11:00, earliest ready 12:30 not the requested 11:00, deposit $60 paid of $120 required, customer confirmation needed, no pickup time promised; ORD-104 severe peanut allergy asking a written peanut-free guarantee from a shared oven, escalated to the human head baker, never approved or promised by agents. 2 approved, 1 held, 1 escalated, cakes promised without checks: 0, allergen flags overridden: 0.",
+    metrics: ["Hazelnut in nut-free order caught", "2 orders approved 15:00 / 16:00", "Oven-full wedding held, no promise", "Severe allergy → head baker", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Order Automation"]
+  },
+  {
+    title: "VisaDoc Squad — 5 agents reject a 30x40 photo when the spec is 35x45",
+    date: "1 Jan 2027", badge: "MULTI-AGENT · TRAVEL DOCUMENTS",
+    video: "assets/agents/visadoc-squad.mp4", poster: "assets/agents/visadoc-squad-poster.jpg", vertical: true,
+    description: "A travel-agency document-pack checking team of AI agents that checks passport validity, photo size and funds statements before a pack reaches the human consultant — demo only, not immigration advice, and a visa approval is never promised.",
+    agents: "Pack Reader · Passport Checker · Photo Checker · Funds Checker · Client Messenger",
+    result: "4 fictional packs (demo rules labelled, not immigration advice): Daniyal photo 30x40mm vs 35x45mm demo spec rejected, corrected 35x45 photo supplied, rechecked, ready for human consultant review; Ayesha clean — passport expires 20 Jun 2029, photo 35x45, funds 8200 over 6 months, ready for consultant review; Mahnoor held for client — balance 3400 vs 5000 demo threshold (short 1600), 4 of 6 statement months, nothing promised; Yusuf previous-refusal flag escalated to the human senior consultant, agents did not decide. 2 ready, 1 held, 1 escalated, packs ready without all checks: 0, visa approvals promised: 0, documents or dates invented: 0.",
+    metrics: ["30x40 photo rejected → 35x45", "2 packs ready for consultant", "3400 vs 5000 funds held", "Previous refusal → senior consultant", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Document Automation"]
+  },
+  {
+    title: "LibraryShelf Squad — 5 agents reject a $5 fine that ignored a renewal",
+    date: "1 Jan 2027", badge: "MULTI-AGENT · LIBRARY AUTOMATION",
+    video: "assets/agents/libraryshelf-squad.mp4", poster: "assets/agents/libraryshelf-squad-poster.jpg", vertical: true,
+    description: "A library returns automation team of AI agents: a return-slot scan automatically triggers fine, condition, hold-queue and reshelving checks — a fine that ignores a renewal is sent back, and disputed damage goes to the human librarian.",
+    agents: "Scan Listener · Fine Calculator · Condition Checker · Hold Manager · Member Messenger",
+    result: "4 fictional returns at fictional Riverside Public Library (demo fine $0.50/day, cap $5.00): Atlas of Rivers first fine $5.00 (12 days x $0.50 = $6.00 capped) rejected because it ignored the renewal to 30 Dec, revised to 2 days x $0.50 = $1.00, rechecked, approved and reshelved; The Clockwork Garden returned on time clean, $0.00 fine, hold queue promoted and Noah P. auto-notified, pickup by 4 Jan 2027; Cooking with Herbs water damage held for member confirmation, $2.00 fine calculated but not charged, not reshelved; Rare Maps of the Valley disputed torn cover held and escalated to the human librarian, $0 charged. Fines charged $1.00 total, fines charged without all checks: 0, damage auto-charged: 0.",
+    metrics: ["Scan auto-triggers return checks", "$5.00 wrong fine → $1.00", "Hold auto-promoted, pickup 4 Jan", "Water damage held, not charged", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Library Automation"]
+  },
+  {
     title: "RefillGuard Squad — 5 agents catch a 40mg refill when the record says 20mg",
     date: "31 Dec 2026", badge: "MULTI-AGENT · PHARMACY",
     video: "assets/agents/refillguard-squad.mp4", poster: "assets/agents/refillguard-squad-poster.jpg", vertical: true,
