@@ -3,6 +3,36 @@
    prepend one entry below (newest first), then redeploy. No HTML edit needed. */
 window.MULTI_AGENT_PROJECTS = [
   {
+    title: "PrintShop Squad \u2014 5 agents reject a 72 DPI invite file with no bleed",
+    date: "2 Jan 2027", badge: "MULTI-AGENT \u00b7 PRINT SHOP",
+    video: "assets/agents/printshop-squad.mp4", poster: "assets/agents/printshop-squad-poster.jpg", vertical: true,
+    description: "A print-shop order desk team of AI agents that checks file resolution, bleed, paper stock and press schedule before any job is promised \u2014 a low-resolution invite file is sent back, and an unlicensed logo goes to the human manager.",
+    agents: "Order Reader \u00b7 File Checker \u00b7 Stock Checker \u00b7 Schedule Guard \u00b7 Customer Messenger",
+    result: "4 fictional orders at fictional PixelPress Print Shop (demo spec 300 DPI + 3mm bleed): P-201 200 wedding invites submitted at 72 DPI with 0mm bleed, rejected and sent back, corrected 300 DPI + 3mm bleed file rechecked, ivory stock 100 of 180 sheets, approved for collection 16:00; P-202 500 business cards clean, matt stock 50 of 400 sheets, press slot fits, approved collection 14:00; P-203 rush vinyl banner held \u2014 6m vinyl needed, only 2m in stock, short by 4m, no collection time promised; P-204 famous brand logo with no permission on file, escalated to the human print manager, never approved or printed by agents. 2 approved, 1 held, 1 escalated, jobs printed without checks: 0, below-spec jobs printed: 0, unlicensed logos approved: 0.",
+    metrics: ["72 DPI rejected \u2192 300 DPI + 3mm", "2 orders approved 14:00 / 16:00", "Vinyl short 4m, banner held", "Unlicensed logo \u2192 manager", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Print Automation"]
+  },
+  {
+    title: "SalonChair Squad \u2014 5 agents stop a double-booked salon chair",
+    date: "2 Jan 2027", badge: "MULTI-AGENT \u00b7 SALON BOOKINGS",
+    video: "assets/agents/salonchair-squad.mp4", poster: "assets/agents/salonchair-squad-poster.jpg", vertical: true,
+    description: "A salon booking team of AI agents that checks chair schedule, patch-test records and deposits before any appointment is confirmed \u2014 a double-booked stylist is sent back, and a severe-reaction report goes to the human senior stylist.",
+    agents: "Booking Reader \u00b7 Chair Scheduler \u00b7 Allergy Guard \u00b7 Deposit Checker \u00b7 Client Messenger",
+    result: "4 fictional bookings at fictional Glow Studio Salon: S-301 hair colour with stylist Ayesha at 11:00 rejected because Ayesha was already booked at 11:00, revised to stylist Sara at 11:30, patch test valid on file, deposit $40 of $40 paid, rechecked and approved 11:30; S-302 clean haircut with Maya at 14:00, chair free, deposit paid, approved; S-303 bridal party of 6 held \u2014 only 4 of 6 chairs free at 16:00 and deposit $90 of $180 part-paid, held for client confirmation with no time promised for all 6; S-304 previous severe hair-dye reaction reported with a request to just proceed, escalated to the human senior stylist, treatment never approved by agents. 2 approved, 1 held, 1 escalated, double-bookings approved: 0, treatments approved after severe-reaction flag: 0, promises made without checks: 0.",
+    metrics: ["Ayesha 11:00 clash \u2192 Sara 11:30", "2 bookings approved", "Bridal party 6 held, 4 chairs", "Severe reaction \u2192 senior stylist", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Booking Automation"]
+  },
+  {
+    title: "WarehousePick Squad \u2014 5 agents catch a pick from the wrong bin",
+    date: "2 Jan 2027", badge: "MULTI-AGENT \u00b7 WAREHOUSE AUTOMATION",
+    video: "assets/agents/warehousepick-squad.mp4", poster: "assets/agents/warehousepick-squad-poster.jpg", vertical: true,
+    description: "A warehouse pick-and-pack automation team of AI agents: a barcode scan automatically triggers stock, bin, packing and dispatch checks \u2014 a wrong-bin pick is sent back, and a damaged battery parcel goes to the human supervisor.",
+    agents: "Scan Listener \u00b7 Stock Checker \u00b7 Pick Guard \u00b7 Pack Checker \u00b7 Dispatch Messenger",
+    result: "4 fictional scan events at fictional SwiftStore Warehouse: W-401 scan triggered the pick, first pick from wrong bin B21 (look-alike SKU) rejected and sent back, re-picked from correct bin B12, quantity 6 rechecked, packed and label printed, approved for dispatch; W-402 clean scan, stock ok, correct bin C04, quantity 4 packed, approved for dispatch; W-403 held \u2014 only 3 of 10 units in stock, short by 7, held for customer partial-or-wait confirmation, no dispatch promised; W-404 damaged, leaking lithium-battery parcel found at packing, escalated to the human warehouse supervisor, never dispatched by agents. 2 approved, 1 held, 1 escalated, dispatched without all checks: 0, wrong-bin orders dispatched: 0, damaged parcels dispatched: 0.",
+    metrics: ["Scan auto-triggers pick checks", "Wrong bin B21 \u2192 B12", "Stock 3 of 10 held", "Damaged battery \u2192 supervisor", "Fictional demo data"],
+    stack: ["Python", "Gemini", "Tool Calling", "Warehouse Automation"]
+  },
+  {
     title: "BakeryOrder Squad — 5 agents send back a nut-free cake with hazelnut filling",
     date: "1 Jan 2027", badge: "MULTI-AGENT · BAKERY ORDERS",
     video: "assets/agents/bakeryorder-squad.mp4", poster: "assets/agents/bakeryorder-squad-poster.jpg", vertical: true,
